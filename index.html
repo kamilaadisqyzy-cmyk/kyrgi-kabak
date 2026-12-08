@@ -153,7 +153,7 @@ background:linear-gradient(90deg,#d9c39a 0%,#f7ecd6 6%,#fbf4e4 46%,#d9c7a2 50%,#
 .tip{position:absolute;z-index:3;pointer-events:none;background:#fff;color:#14254a;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;opacity:0;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .panel{background:#fffaf1;color:var(--ink);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:10px}
 .panel h3{font-size:23px}.panel .sum{margin:0;color:var(--mut);font-size:15px}
-.ev{display:grid;gap:6px;overflow:auto;max-height:440px;padding-inline-end:4px}
+.ev{display:flex;flex-direction:column;gap:6px;overflow-y:auto;max-height:480px;padding-inline-end:4px}.ev button{flex:none;height:auto;align-content:start;line-height:1.45}.ev .d{grid-column:2;padding-top:4px;color:#4a5068!important}
 .ev button{text-align:start;background:#f6efe2;border:1.5px solid transparent;border-radius:14px;padding:11px 14px;display:grid;grid-template-columns:64px 1fr;gap:2px 10px;min-height:44px}
 .ev button:hover{border-color:var(--line)}.ev button[aria-current=true]{border-color:var(--gold);background:#fff3d6}
 .ev .y{font-family:"PT Serif";font-weight:700;color:var(--gold);font-size:14px;white-space:nowrap;grid-row:span 2}
