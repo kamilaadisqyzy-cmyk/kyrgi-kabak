@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Қырғи қабақтан кейінгі әлем</title>
+<meta name="claude:search" content="Қырғи қабақ соғысы аяқталғаннан кейін әлемдегі қауіпсіздік артты ма деген тақырыптағы қазақ тіліндегі тарих білім беру порталы. Крем, алтын және қою көк түсті беттегі айналатын алтын 3D глобус, кезеңдер бойынша боялатын интерактивті карта, хронология, графиктер және қорытынды. Ашық сабаққа арналған тарих сайты, post-Cold War security, interactive globe.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: салтанатты, мектеп пен ашық сабаққа лайық білім порталы
+   IDEA: алтын әріпті тарих оқулығы мен музейдегі алтын глобус
+   PICTURE: қызыл (КСРО) мен көк (АҚШ) жарылған фондағы айналатын алтын 3D глобус
+   COLOUR and TYPE: крем #f6efe2, қою көк #14254a, алтын #b8862e; PT Serif + Golos Text
+   LAYOUT: мәзір → басты бет (мәтін | глобус | карточкалар) → 5 бөлім карточкасы → бөлімдер → 3D карта */
+:root{color-scheme:light;--bg:#f6efe2;--paper:#fffaf1;--navy:#14254a;--navy2:#0c1833;--gold:#b8862e;--gold2:#e2bd62;--ink:#1b2340;--mut:#5d6378;--line:#e6d9bd;--red:#c8323a;--blue:#2f6fe0;--green:#2f9e6e}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;line-height:1.08;text-wrap:balance;margin:0;color:var(--navy)}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:12px}
+.band{padding:clamp(32px,4.5vw,72px) max(4vw,16px)}.wrap{max-width:1320px;margin:0 auto}
+.lede{color:var(--mut);max-width:70ch;font-size:17px;margin:0}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold2);background:linear-gradient(#fff8e6,#f6e7c4);color:var(--navy);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;padding:76px max(3vw,12px) 40px;background:linear-gradient(180deg,rgba(20,37,74,.25) 0%,rgba(20,37,74,0) 30%,rgba(246,239,226,0) 70%,var(--bg) 100%),url(img/sky.webp) center 30%/cover no-repeat,linear-gradient(180deg,#3d5c8e,#f2d2a2)}
+.topw{position:sticky;top:0;z-index:30;height:0;padding:0 max(3vw,12px)}
+.top{position:relative;max-width:1400px;margin:10px auto 0;background:linear-gradient(180deg,#1b2c52,#111e3d);border:1px solid rgba(226,189,98,.35);border-radius:20px;padding:8px 10px 8px 18px;display:flex;align-items:center;gap:16px;box-shadow:0 10px 30px rgba(10,20,45,.35)}
+.logo{display:flex;align-items:center;gap:10px;color:#f7e9c6;text-decoration:none;font-family:"PT Serif";font-weight:700;font-size:21px;white-space:nowrap}
+.menu{display:flex;gap:6px;margin:0 auto}
+.menu a{color:#f3e6c8;text-decoration:none;font-size:15.5px;padding:10px 16px;border-bottom:2px solid transparent;white-space:nowrap}
+.menu a:hover{color:#fff}.menu a.on{color:var(--gold2);border-color:var(--gold2)}
+.menu a.x{display:none}
+.icb{width:46px;height:40px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;display:grid;place-items:center;color:var(--gold2)}
+.drop{display:none;position:absolute;right:10px;top:62px;background:#111e3d;border:1px solid rgba(226,189,98,.4);border-radius:16px;padding:8px;flex-direction:column;min-width:230px}
+.drop.open{display:flex}.drop a{color:#f3e6c8;text-decoration:none;padding:11px 14px;border-radius:10px}.drop a:hover{background:#1f3363}
+@media(max-width:860px){.menu{display:none}.top{justify-content:space-between}}
+.ttl{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,24px);margin:clamp(26px,3vw,40px) auto 0;max-width:1100px}
+.ttl h1{text-align:center;color:#fff6e0;font-size:clamp(28px,4.2vw,56px);line-height:1.12;text-shadow:0 3px 0 rgba(90,60,20,.45),0 8px 26px rgba(20,30,60,.45)}
+.ttl h1 em{font-style:normal;color:#ffe7a8}
+.laurel{width:clamp(36px,5vw,64px);flex:none}
+.stage0{position:relative;max-width:1300px;margin:10px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:10px}
+.disc{text-align:center}
+.disc .ph{width:min(100%,300px);aspect-ratio:1;margin:0 auto;border-radius:50%;background-size:cover;background-position:center;border:6px solid #e9c46e;box-shadow:0 0 0 3px #fff3cf,0 18px 40px rgba(40,25,5,.45)}
+.ribbon{display:inline-block;margin-top:-26px;position:relative;background:linear-gradient(#fff6de,#f1dcaa);border:2px solid #d9ad55;border-radius:10px;padding:8px 20px;font-family:"PT Serif";font-weight:700;color:#1b2340;font-size:clamp(14px,1.4vw,19px);line-height:1.25;box-shadow:0 8px 18px rgba(60,40,10,.3)}
+.hg{position:relative;aspect-ratio:1.25/1;width:100%}.hg canvas{position:absolute;inset:0;width:100%;height:100%}
+.arrow{position:absolute;left:18%;right:18%;bottom:8%;height:4px;background:linear-gradient(90deg,transparent,#ffd77a 15%,#ffd77a 85%,transparent);border-radius:2px;z-index:3;pointer-events:none}
+.arrow i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#c88a2a,#8a5a14);border:3px solid #ffe7a3;color:#fff6d8;font-style:normal;font-weight:800;font-size:22px;display:grid;place-items:center;box-shadow:0 0 24px rgba(255,210,110,.8)}
+.book{position:relative;max-width:1340px;margin:6px auto 0;padding:clamp(22px,3vw,40px) clamp(16px,3vw,48px) clamp(70px,7vw,90px);border-radius:18px 18px 30px 30px;
+background:linear-gradient(90deg,#d9c39a 0%,#f7ecd6 6%,#fbf4e4 46%,#d9c7a2 50%,#fbf4e4 54%,#f7ecd6 94%,#d9c39a 100%);box-shadow:0 14px 0 -4px #6b4a22,0 18px 0 -4px #3d2a14,0 30px 60px rgba(40,25,5,.45)}
+.book{transform:perspective(1600px) rotateX(7deg);transform-origin:50% 100%}
+.tilt{transition:transform .25s ease-out;transform-style:preserve-3d;will-change:transform}
+.disc .ph{animation:float 6s ease-in-out infinite}.disc:last-child .ph{animation-delay:-3s}@keyframes float{50%{transform:translateY(-10px)}}
+.book::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(120,90,40,.35)}
+.bgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:clamp(12px,2vw,28px);align-items:center}
+.pg{border-radius:20px;padding:clamp(16px,2vw,26px);box-shadow:0 10px 26px rgba(80,60,20,.18)}
+.pg.ok{background:linear-gradient(160deg,#fffdf4,#f3edd6)}.pg.bad{background:linear-gradient(160deg,#fff7f3,#f8e3dc)}
+.pg h3{display:flex;align-items:center;gap:12px;font-size:clamp(20px,2.1vw,28px);margin-bottom:12px}.pg.ok h3{color:#1f5d34}.pg.bad h3{color:#8e1f2a}
+.pg ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:clamp(15px,1.3vw,18px);color:#1b2340}
+.pg li{display:flex;gap:10px}.pg li::before{content:"✔";font-weight:800;flex:none}.pg.ok li::before{color:#2f8a3e}.pg.bad li::before{color:#c8323a}
+.scl{aspect-ratio:1;border-radius:50%;background:url(img/conclusion-card.webp) center/cover;border:5px solid #e9c46e;box-shadow:0 0 40px rgba(255,200,100,.7)}
+.go{position:absolute;left:50%;bottom:clamp(14px,2vw,22px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:14px;background:linear-gradient(#e7b04a,#b8862e);border:3px solid #ffe7a3;color:#fff;text-decoration:none;font-family:"PT Serif";font-weight:700;font-size:clamp(18px,2vw,24px);border-radius:999px;padding:12px 34px;box-shadow:0 10px 26px rgba(120,80,20,.45);white-space:nowrap}
+@media(max-width:900px){.stage0{grid-template-columns:1fr 1fr}.hg{grid-column:1/-1;order:-1}.arrow{display:none}.bgrid{grid-template-columns:1fr}.scl{width:min(260px,70%);margin:0 auto}.book{background:linear-gradient(#fbf4e4,#f3e6c8)}.book::before{display:none}}
+@media(max-width:520px){.disc .ph{width:84%}.ribbon{padding:6px 10px}}
+</style>
+<div class="topw"><header class="top">
+<a class="logo" href="#home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#e2bd62" stroke-width="2"/><ellipse cx="16" cy="16" rx="6" ry="13" fill="none" stroke="#e2bd62" stroke-width="2"/><path d="M3 16h26M5 9h22M5 23h22" stroke="#e2bd62" stroke-width="2"/></svg>Әлем тарихы</a>
+<nav class="menu" id="menu"><a href="#home" class="on">Басты бет</a><a href="#intro">Тақырып</a><a href="#map">3D карта</a><a href="#security">Талдау</a><a href="#conclusion">Қорытынды</a><a href="#quiz">Тест</a></nav>
+<button class="icb" id="burger" aria-label="Толық мәзір" aria-expanded="false"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M1 2h18M1 8h18M1 14h18" stroke="currentColor" stroke-width="2"/></svg></button>
+<div class="drop" id="drop"><a href="#home">Басты бет</a><a href="#intro">Кіріспе</a><a href="#bipolar">Екіполярлы жүйе</a><a href="#map">3D карта</a><a href="#security">Қауіпсіздік</a><a href="#conflicts">Аймақтық қақтығыстар</a><a href="#kz">Қазақстан</a><a href="#treaties">Келісімдер</a><a href="#conclusion">Қорытынды</a><a href="#terms">Сөздік</a><a href="#quiz">Тест</a></div>
+</header></div>
+<section class="hero" id="home">
+<div class="ttl">
+<svg class="laurel" viewBox="0 0 60 120" aria-hidden="true"><path d="M48 116C18 96 12 56 30 10" stroke="#d9a845" stroke-width="3" fill="none"/><g fill="#e8bd58"><ellipse cx="22" cy="92" rx="9" ry="4" transform="rotate(-40 22 92)"/><ellipse cx="16" cy="74" rx="9" ry="4" transform="rotate(-60 16 74)"/><ellipse cx="15" cy="56" rx="9" ry="4" transform="rotate(-75 15 56)"/><ellipse cx="19" cy="38" rx="9" ry="4" transform="rotate(-95 19 38)"/><ellipse cx="34" cy="100" rx="9" ry="4" transform="rotate(20 34 100)"/><ellipse cx="28" cy="80" rx="9" ry="4" transform="rotate(10 28 80)"/><ellipse cx="27" cy="62" rx="9" ry="4" transform="rotate(0 27 62)"/><ellipse cx="29" cy="44" rx="9" ry="4" transform="rotate(-20 29 44)"/></g></svg>
+<h1>Қырғи қабақ соғысының аяқталуымен әлемдегі <em>қауіпсіздік артты ма?</em></h1>
+<svg class="laurel" viewBox="0 0 60 120" aria-hidden="true" style="transform:scaleX(-1)"><path d="M48 116C18 96 12 56 30 10" stroke="#d9a845" stroke-width="3" fill="none"/><g fill="#e8bd58"><ellipse cx="22" cy="92" rx="9" ry="4" transform="rotate(-40 22 92)"/><ellipse cx="16" cy="74" rx="9" ry="4" transform="rotate(-60 16 74)"/><ellipse cx="15" cy="56" rx="9" ry="4" transform="rotate(-75 15 56)"/><ellipse cx="19" cy="38" rx="9" ry="4" transform="rotate(-95 19 38)"/><ellipse cx="34" cy="100" rx="9" ry="4" transform="rotate(20 34 100)"/><ellipse cx="28" cy="80" rx="9" ry="4" transform="rotate(10 28 80)"/><ellipse cx="27" cy="62" rx="9" ry="4" transform="rotate(0 27 62)"/><ellipse cx="29" cy="44" rx="9" ry="4" transform="rotate(-20 29 44)"/></g></svg>
+</div>
+<div class="stage0">
+<div class="disc"><div class="ph" style="background-image:url(img/bipolar-card.webp)" role="img" aria-label="Кремль мен Капитолий — екі алпауыттың қарсыласуы"></div><span class="ribbon">Қырғи қабақ соғысы<br>(1947–1991)</span></div>
+<div class="hg"><canvas id="hcv" aria-label="Айналатын 3D глобус: АҚШ көк, КСРО қызыл"></canvas><div class="arrow" aria-hidden="true"><i>»</i></div></div>
+<div class="disc"><div class="ph" style="background-image:url(img/berlin.webp)" role="img" aria-label="Берлин қабырғасының құлауы"></div><span class="ribbon">Соғыстың аяқталуы<br>(1991)</span></div>
+</div>
+<div class="book">
+<div class="bgrid">
+<div class="pg ok"><h3><svg width="44" height="48" viewBox="0 0 44 48" aria-hidden="true"><path d="M22 2 41 9v14c0 12-8 20-19 24C11 43 3 35 3 23V9z" fill="#2f7a44" stroke="#e2bd62" stroke-width="3"/><path d="M13 24l7 7 12-13" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>Қауіпсіздік артты</h3>
+<ul><li>Ғаламдық ядролық қақтығыс қаупі азайды</li><li>Қарусыздану келісімдері жасалды</li><li>Халықаралық ынтымақтастық күшейді</li></ul></div>
+<div class="scl" role="img" aria-label="Әлем фонындағы таразы"></div>
+<div class="pg bad"><h3><svg width="48" height="44" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 3 45 40H3z" fill="#c8323a" stroke="#f3d58a" stroke-width="3" stroke-linejoin="round"/><path d="M24 15v13" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="34" r="3" fill="#fff"/></svg>Жаңа қауіптер пайда болды</h3>
+<ul><li>Өңірлік қақтығыстар көбейді</li><li>Терроризм мен экстремизм күшейді</li><li>Жаңа геосаяси бәсекелестік (АҚШ, Қытай, Ресей және т.б.) пайда болды</li></ul></div>
+</div>
+<a class="go" href="#conclusion"><svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path d="M3 21V12M9 21V7M15 21V10M21 21V2" stroke="#fff" stroke-width="4"/></svg>Қорытынды →</a>
+</div>
+</section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;padding:0 max(4vw,16px) clamp(32px,4vw,56px);max-width:1352px;margin:0 auto}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 10px 26px rgba(80,60,20,.08);transition:transform .2s}
+.tile:hover{transform:translateY(-4px)}
+.pic{aspect-ratio:16/10;display:grid;place-items:center;background-size:cover;background-position:center}
+.tile .tx{padding:14px 16px 16px;display:grid;grid-template-columns:1fr 34px;gap:4px 10px;align-items:end;flex:1}
+.tile b{font-family:"PT Serif";font-size:21px;color:var(--navy);grid-column:1/-1}
+.tile span{font-size:14px;color:var(--mut)}
+.tile i{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+@media(max-width:1100px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile b{font-size:18px}}
+</style>
+<div class="tiles" id="tiles"></div>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.img{margin:0;border-radius:22px;aspect-ratio:3/2;background-size:cover;background-position:center;box-shadow:0 18px 40px rgba(20,37,74,.18);display:grid;place-items:center}
+.prose p{margin:0 0 14px;max-width:68ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.facts div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px}
+.facts strong{font-family:"PT Serif";font-size:clamp(24px,2.6vw,32px);color:var(--gold);display:block;line-height:1.1}.facts span{font-size:14px;color:var(--mut)}
+@media(max-width:860px){.two{grid-template-columns:1fr}}@media(max-width:520px){.facts{grid-template-columns:1fr}}
+</style>
+<section class="band" id="intro" style="background:var(--paper)"><div class="wrap two">
+<div class="prose"><span class="chip">Кіріспе</span><h2 style="margin-top:14px">Тақырыптың өзектілігі мен негізгі сұрақтары</h2>
+<p>1991 жылы желтоқсанда КСРО ыдырап, 45 жылға созылған Қырғи қабақ соғысы аяқталды. Көпшілік бұл оқиғаны «тарихтың соңы» және мәңгілік бейбітшіліктің басы деп қабылдады.</p>
+<p>Бірақ отыз бес жылдан кейін әлем қайтадан соғыстар мен ядролық қатерлер туралы айтып жатыр. Сондықтан сұрақ өзекті: блоктардың қарсыласуы біткенде қауіпсіздік шынымен артты ма, әлде қауіп тек түрін өзгертті ме?</p>
+<p><b>Сабақтың сұрақтары:</b> ядролық қауіп қалай өзгерді? Жаңа соғыстар қайдан шықты? Қазақстан қандай рөл атқарды?</p></div>
+<figure class="img" style="background-image:url(img/berlin.webp),linear-gradient(135deg,#14254a,#2a4f9c)" role="img" aria-label="Берлин қабырғасының құлауы, 1989 жыл (көркем бейне)"></figure>
+</div></section>
+
+<section class="band" id="bipolar"><div class="wrap two">
+<figure class="img" style="background-image:url(img/chess.webp),linear-gradient(100deg,#c8323a 0 50%,#14254a 50%)" role="img" aria-label="Әлем картасындағы қызыл мен көк шахмат — екі алпауыттың бәсекесі"></figure>
+<div class="prose"><span class="chip">Екіполярлы жүйе</span><h2 style="margin-top:14px">АҚШ пен КСРО: жарты ғасырлық жаһандық қарсыласу</h2>
+<p>1947–1991 жылдары әлем екі лагерьге бөлінді: АҚШ бастаған НАТО мен КСРО бастаған Варшава шарты. Олар тікелей соғыспады, бірақ қару жарысы, Корея, Вьетнам, Ауғанстандағы «прокси-соғыстар» мен Кариб дағдарысы әлемді ядролық апаттың шегіне жеткізді.</p>
+<p>Бұл жүйе қауіпті болғанымен, белгілі бір <b>тәртіп</b> берді: әр алпауыт өз одақтастарын бақылап, ережелер мен келісімдер (ОСВ, РСМД) арқылы шиеленісті басқарды.</p>
+<div class="facts"><div><strong>≈70 300</strong><span>ядролық оқтұмсық, 1986 жылғы шың</span></div><div><strong>1962</strong><span>Кариб дағдарысы — апатқа ең жақын сәт</span></div><div><strong>16 / 7</strong><span>НАТО мен Варшава шартының мүшелері</span></div></div></div>
+</div></section>
+
+<style>
+.mapsec{background:linear-gradient(180deg,var(--navy2),var(--navy));color:#e9eefb}
+.mapsec h2{color:#fff}.mapsec .lede{color:#b9c4dd}.mapsec .chip{background:transparent;color:var(--gold2)}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;margin-top:24px}
+.globe{position:relative;min-height:600px;border-radius:24px;background:radial-gradient(circle,#1c2f5c 0%,#0a1430 70%);border:1px solid #2b3d66;overflow:hidden;touch-action:none;cursor:grab}
+.globe:active{cursor:grabbing}.globe canvas{position:absolute;inset:0;width:100%;height:100%}
+.tabs{position:absolute;z-index:2;top:12px;left:12px;right:12px;display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{background:rgba(12,24,51,.85);border:1px solid #3a4f7d;color:#e9eefb;border-radius:999px;padding:9px 14px;font-size:13.5px;min-height:40px}
+.tabs button[aria-pressed=true]{background:linear-gradient(#f3d58a,#d3a548);color:#14254a;border-color:#f3d58a;font-weight:700}
+.zoom{position:absolute;z-index:2;right:12px;bottom:12px;display:grid;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:12px;background:rgba(12,24,51,.9);border:1px solid #3a4f7d;color:#fff;font-size:20px}
+.legend{position:absolute;z-index:2;left:12px;bottom:12px;background:rgba(255,250,240,.95);color:#14254a;border-radius:14px;padding:10px 12px;font-size:13px;display:grid;gap:4px;max-width:calc(100% - 80px)}
+.legend span{display:flex;gap:8px;align-items:center}.legend b{width:12px;height:12px;border-radius:3px;flex:none}
+.tip{position:absolute;z-index:3;pointer-events:none;background:#fff;color:#14254a;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;opacity:0;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.panel{background:#fffaf1;color:var(--ink);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.panel h3{font-size:23px}.panel .sum{margin:0;color:var(--mut);font-size:15px}
+.ev{display:grid;gap:6px;overflow:auto;max-height:440px;padding-inline-end:4px}
+.ev button{text-align:start;background:#f6efe2;border:1.5px solid transparent;border-radius:14px;padding:11px 14px;display:grid;grid-template-columns:64px 1fr;gap:2px 10px;min-height:44px}
+.ev button:hover{border-color:var(--line)}.ev button[aria-current=true]{border-color:var(--gold);background:#fff3d6}
+.ev .y{font-family:"PT Serif";font-weight:700;color:var(--gold);font-size:14px;white-space:nowrap;grid-row:span 2}
+.ev .t{font-weight:600;color:var(--navy)}.ev .d{display:none;color:var(--mut);font-size:14px}.ev button[aria-current=true] .d{display:block}
+@media(max-width:940px){.stage{grid-template-columns:1fr}.globe{min-height:480px}.ev{max-height:none}}
+@media(max-width:600px){.globe{min-height:430px}.legend{font-size:12px}}
+</style>
+<section class="band mapsec" id="map"><div class="wrap">
+<span class="chip">3D карта</span>
+<h2 style="margin-top:14px">Интерактивті карта: 1989 жылдан бүгінге дейін</h2>
+<p class="lede">Кезеңді таңдаңыз, глобусты тартып айналдырыңыз, елдің үстіне апарып атауын көріңіз. Оң жақтағы оқиғаны бассаңыз, глобус сол жерге бұрылады.</p>
+<div class="stage">
+<div class="globe" id="globe"><div class="tabs" id="tabs" role="group" aria-label="Кезеңдер"></div><canvas id="cv"></canvas><div class="tip" id="tip"></div><div class="legend" id="legend"></div>
+<div class="zoom"><button id="zin" aria-label="Жақындату">+</button><button id="zout" aria-label="Алыстату">−</button></div></div>
+<aside class="panel" aria-live="polite"><h3 id="ptitle"></h3><p class="sum" id="psum"></p><div class="ev" id="events"></div></aside>
+</div></div></section>
+
+<style>
+.charts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:22px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px}
+.box h3{font-size:20px;margin-bottom:4px}.box .s{color:var(--mut);font-size:14px;margin:0 0 10px}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bars{display:grid;gap:10px;margin-top:6px}
+.bar{display:grid;grid-template-columns:48px minmax(0,1fr) 78px;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:24px;background:#efe4cb;border-radius:6px;overflow:hidden}.bar .fl{height:100%;border-radius:6px;background:linear-gradient(90deg,#14254a,#2f6fe0)}
+.bar .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.pro{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pro div{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:16px;padding:16px;font-size:15px}
+.pro b{display:block;color:var(--navy);font-family:"PT Serif";font-size:18px;margin-bottom:4px}
+@media(max-width:940px){.charts{grid-template-columns:1fr}.pro{grid-template-columns:1fr 1fr}}@media(max-width:560px){.pro{grid-template-columns:1fr}}
+</style>
+<section class="band" id="security"><div class="wrap">
+<span class="chip">Қауіпсіздік</span>
+<h2 style="margin-top:14px">Ядролық қауіп азайды, бірақ соғыстар қайта көбейді</h2>
+<p class="lede">Екі көрсеткіш екі түрлі оқиғаны айтады: алпауыттар арасындағы апаттық соғыс қаупі күрт төмендеді, ал қарулы қақтығыстар 2010-шы жылдардан бастап өсіп, 2025 жылы рекордқа жетті.</p>
+<div class="charts">
+<div class="box"><h3>Мемлекет қатысқан қарулы қақтығыстар</h3><p class="s">UCDP, жыл сайынғы саны</p><div class="fig"><svg id="ch1" role="img" aria-label="Қарулы қақтығыстар саны 1989–2025"></svg></div><p class="note">2023–2025 жылдар — UCDP есептері; бұрынғы жылдар шамамен.</p></div>
+<div class="box"><h3>Әлемдегі ядролық оқтұмсықтар</h3><p class="s">FAS және SIPRI бағалауы</p><div class="bars" id="bars"></div><p class="note">1986 жылғы шыңнан бері шамамен 83%-ға азайды. 2026 — SIPRI Yearbook 2026.</p></div>
+</div>
+<div class="pro">
+<div><b>Ядролық қысқарту</b>СНВ келісімдері бойынша АҚШ пен Ресей арсеналын бірнеше есе азайтты.</div>
+<div><b>Ұлы державалар бейбітшілігі</b>1990–2010 жылдары алпауыттар арасында тікелей соғыс болмады.</div>
+<div><b>Еуропаның бірігуі</b>Шығыс Еуропа демократияға бейбіт жолмен көшті, Германия бірікті.</div>
+<div><b>Ядролық мұрадан бас тарту</b>Қазақстан, Украина, Беларусь кеңестік ядролық қарудан арылды.</div>
+</div></div></section>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.tl article{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.tl .hd{padding:16px 18px;color:#fff}.tl .yr{font-family:"PT Serif";font-size:24px;font-weight:700}.tl .lb{font-size:14px;opacity:.9}
+.tl p{margin:0;padding:16px 18px;color:var(--ink);font-size:15px}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.big3 div{background:var(--navy);color:#e9eefb;border-radius:18px;padding:20px}.big3 strong{font-family:"PT Serif";font-size:clamp(30px,3.6vw,44px);color:var(--gold2);display:block;line-height:1.05}
+@media(max-width:940px){.tl{grid-template-columns:1fr 1fr}}@media(max-width:560px){.tl,.big3{grid-template-columns:1fr}}
+</style>
+<section class="band" id="conflicts" style="background:var(--paper)"><div class="wrap">
+<span class="chip">Аймақтық қақтығыстар</span>
+<h2 style="margin-top:14px">Жаңа қақтығыстардың пайда болуы және олардың себептері</h2>
+<p class="lede">Блоктар тәртібі жойылған жерде бос кеңістік пайда болды: ұлтаралық араздық, шекара даулары, әлсіз мемлекеттер мен лаңкестік ұйымдар. 2014 жылдан кейін ірі державалар бәсекесі қайта оралды.</p>
+<figure class="ph3" style="margin-top:22px;aspect-ratio:2078/757"><img src="img/conflicts-banner.webp" loading="lazy" alt="Шығыс Еуропа, Таяу Шығыс және Африкадағы ыстық нүктелері белгіленген жарылған глобус"><figcaption><b>Қақтығыс ошақтары</b>Шығыс Еуропа, Таяу Шығыс, Африка — 2025 жылғы ең қанды аймақтар</figcaption></figure>
+<div class="tl">
+<article><div class="hd" style="background:#2f9e6e"><div class="yr">1989–1991</div><div class="lb">Бетбұрыс</div></div><p>Берлин қабырғасы құлады, Варшава шарты таратылды, КСРО ыдырады. Ядролық соғыс қаупі ең төменгі деңгейге түсті.</p></article>
+<article><div class="hd" style="background:#b8862e"><div class="yr">1992–2000</div><div class="lb">Жергілікті соғыстар</div></div><p>Югославия, Руанда, Шешенстан, Тәжікстан, Қарабақ, Конго — ішкі соғыстар мен геноцидтер миллиондаған адамның өмірін алды.</p></article>
+<article><div class="hd" style="background:#d0652f"><div class="yr">2001–2014</div><div class="lb">Терроризм дәуірі</div></div><p>11 қыркүйек, Ауғанстан мен Ирак, Араб көктемі және Сирия. 2014 жылы Қырым аннексиясы Еуропадағы шекаралардың мызғымастығын бұзды.</p></article>
+<article><div class="hd" style="background:#c8323a"><div class="yr">2015–2025</div><div class="lb">Державалар бәсекесі</div></div><p>Ресей–Украина, Судан, Газа, Израиль–Иран, Үндістан–Пәкістан, Тайланд–Камбоджа. 2025 жылы 8 мемлекетаралық қақтығыс тіркелді.</p></article>
+</div>
+<div class="big3">
+<div><strong>65</strong>мемлекет қатысқан қақтығыс, 2025 — 1946 жылдан бергі ең көп</div>
+<div><strong>8</strong>мемлекетаралық қақтығыс, 2025 — екі жыл қатарынан екі есе өсті</div>
+<div><strong>≈244 600</strong>адам 2025 жылы ұйымдасқан зорлық-зомбылықтан қаза тапты</div>
+</div></div></section>
+
+<style>
+.info{margin:22px 0 0}.info img{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 18px 40px rgba(20,37,74,.18)}.info figcaption{font-size:13px;color:var(--mut);margin-top:8px;text-align:center}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.vs .box h3{font-size:22px;margin-bottom:12px}
+.vs ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}.vs li{padding-inline-start:20px;position:relative}
+.vs li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%}
+.vs .y li::before{background:var(--green)}.vs .n li::before{background:var(--red)}
+.kz{margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:linear-gradient(110deg,#00a3c4,#1c7fa8);color:#fff;border-radius:22px;padding:26px}
+.kz strong{font-family:"PT Serif";font-size:clamp(44px,6vw,68px);line-height:1;color:#ffe08a}.kz p{margin:6px 0 0}
+.final{margin-top:22px;background:var(--navy);color:#e9eefb;border-radius:22px;padding:clamp(22px,3vw,40px);border:2px solid var(--gold2)}
+.final h3{color:var(--gold2);font-size:clamp(24px,2.8vw,32px);margin-bottom:12px}.final p{margin:0 0 12px;max-width:78ch}
+@media(max-width:820px){.vs,.kz{grid-template-columns:1fr}}
+</style>
+<style>
+.ph3{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(20,37,74,.2);position:relative;background:#14254a}.ph3 img{display:block;width:100%;height:100%;object-fit:cover}.ph3 figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 18px 14px;color:#fff;font-size:14.5px;background:linear-gradient(transparent,rgba(10,18,40,.85))}.ph3 figcaption b{font-family:"PT Serif";font-size:18px;display:block}
+.kzs{background:linear-gradient(160deg,#e9f6fa,#f6efe2 60%)}
+.kzs h2{color:#0b5a78}
+.kzgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);margin-top:22px;align-items:start}
+.kzg{position:relative;aspect-ratio:1/1;max-width:440px;margin:0 auto 10px;touch-action:none;cursor:grab}.kzg canvas{position:absolute;inset:0;width:100%;height:100%}.kzlab{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:13px;color:#0b6f94}
+.kzhero{background:linear-gradient(140deg,#00a3c4,#0b6f94);color:#fff;border-radius:24px;padding:26px;position:relative;overflow:hidden}
+.kzhero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#ffe08a 0 30%,transparent 31%);opacity:.9}
+.kzhero strong{font-family:"PT Serif";font-size:clamp(48px,6vw,72px);line-height:1;color:#ffe08a;display:block;position:relative;z-index:1}
+.kzhero p{position:relative;z-index:1;margin:8px 0 0}
+.kzn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.kzn div{background:#fff;border:1px solid #cfe6ee;border-radius:16px;padding:14px}.kzn b{font-family:"PT Serif";font-size:26px;color:#0b6f94;display:block;line-height:1.1}.kzn span{font-size:14px;color:var(--mut)}
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;left:62px;top:8px;bottom:8px;width:2px;background:#9fd3e3}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:22px;padding:8px 0;position:relative}
+.steps li::before{content:"";position:absolute;left:56px;top:15px;width:14px;height:14px;border-radius:50%;background:#00a3c4;border:3px solid #fff;box-shadow:0 0 0 2px #00a3c4}
+.steps .y{font-family:"PT Serif";font-weight:700;color:#0b6f94;font-size:17px;white-space:nowrap}
+.steps b{color:var(--navy)}.steps p{margin:2px 0 0;font-size:15px;color:var(--mut)}
+@media(max-width:860px){.kzgrid{grid-template-columns:1fr}}
+</style>
+<section class="band kzs" id="kz"><div class="wrap">
+<span class="chip">Қазақстан</span>
+<h2 style="margin-top:14px">Қазақстан және жаһандық қауіпсіздік</h2>
+<p class="lede">Тәуелсіз Қазақстан Қырғи қабақтан кейінгі әлемде ядролық қарудан ерікті түрде бас тартқан алғашқы елдердің бірі болды. Бұл таңдау еліміздің бейбітшілік пен диалогқа негізделген сыртқы саясатының іргетасына айналды.</p>
+<div class="kzgrid">
+<div><div class="kzg"><canvas id="kzcv" aria-label="Қазақстан белгіленген 3D глобус"></canvas><span class="kzlab">Тартып айналдырыңыз</span></div><div class="kzhero"><strong>1 400+</strong><p><b>ядролық оқтұмсық</b> — КСРО ыдырағанда Қазақстан әлемдегі ең ірі ядролық арсеналдардың біріне ие болды. Бәрінен ерікті түрде бас тартты.</p></div>
+<div class="kzn"><div><b>456</b><span>ядролық сынақ Семей полигонында (1949–1989)</span></div><div><b>≈1,5 млн</b><span>адам радиацияның зардабын шекті</span></div><div><b>29 тамыз</b><span>БҰҰ жариялаған Ядролық сынақтарға қарсы халықаралық күн</span></div><div><b>5</b><span>Орталық Азия елі ядролық қарусыз аймақ құрды</span></div></div></div>
+<div><figure class="ph3" style="aspect-ratio:3/2;margin-bottom:18px"><img src="img/monument.webp" loading="lazy" alt="Ананың баласын ядролық жарылыстан қорғап отырған ескерткіші, Семей даласы"><figcaption><b>«Өлімнен күшті» ескерткіші</b>Семей полигонының құрбандарына арналған (көркем бейне)</figcaption></figure>
+<ol class="steps">
+<li><span class="y">1991</span><div><b>Семей полигоны жабылды</b><p>29 тамызда Жарлық шықты. Мұның алдында «Невада–Семей» қозғалысы бүкіл халықты сынақтарға қарсы біріктірген еді.</p></div></li>
+<li><span class="y">1992</span><div><b>АӨСШК бастамасы</b><p>БҰҰ Бас Ассамблеясында Азиядағы өзара іс-қимыл және сенім шаралары кеңесін құру ұсынылды.</p></div></li>
+<li><span class="y">1993</span><div><b>Ядролық қаруды таратпау шартына қосылды</b><p>Қазақстан ядролық емес мемлекет ретінде ДНЯО-ға кірді.</p></div></li>
+<li><span class="y">1994</span><div><b>Будапешт меморандумы</b><p>АҚШ, Ресей, Ұлыбритания Қазақстанға қауіпсіздік кепілдіктерін берді.</p></div></li>
+<li><span class="y">1995</span><div><b>Соңғы оқтұмсық шығарылды</b><p>Сәуірде Қазақстан аумағында бірде-бір ядролық оқтұмсық қалмады.</p></div></li>
+<li><span class="y">2006</span><div><b>Семей шарты</b><p>Орталық Азияда ядролық қарудан азат аймақ құру туралы шартқа бес ел қол қойды.</p></div></li>
+<li><span class="y">2010</span><div><b>ЕҚЫҰ Астана саммиті</b><p>11 жылдан кейінгі алғашқы саммит Еуропа мен Азия қауіпсіздігін талқылады.</p></div></li>
+<li><span class="y">2017</span><div><b>МАГАТЭ уран банкі, Өскемен</b><p>Бейбіт атом энергетикасына арналған аз байытылған уранның халықаралық қоры ашылды. Сол жылы Астанада Сирия бойынша келіссөздер басталды.</p></div></li>
+</ol></div></div>
+<figure class="ph3" style="margin-top:26px;aspect-ratio:3/2;max-height:620px"><img src="img/semey.webp" loading="lazy" alt="Сол жақта ядролық сынақ, оң жақта бүгінгі жасыл дала мен жылқылар"><figcaption><b>Семей даласы: кеше және бүгін</b>1949–1989 жылдардағы сынақтар және полигон жабылғаннан кейін қайта жанданған дала (көркем бейне)</figcaption></figure>
+</div></section>
+
+<style>
+.tw{margin-top:22px;overflow-x:auto;border-radius:20px;border:1px solid var(--line);background:var(--paper)}
+.tw table{width:100%;border-collapse:collapse;font-size:15px}
+.tw th{background:var(--navy);color:#f3e6c8;text-align:start;padding:12px 14px;font-weight:600;white-space:nowrap}
+.tw td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tw td:first-child{font-weight:600;color:var(--navy)}.tw td:nth-child(2){white-space:nowrap;font-family:"PT Serif";font-weight:700;color:var(--gold)}
+.st{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.st.g{background:#dcf2e5;color:#1f6b40}.st.r{background:#f9dcdc;color:#9b1f2a}.st.a{background:#fbeac4;color:#7a5410}
+.alert{margin-top:18px;background:#fff3f0;border:1px solid #f1c0b8;border-inline-start:5px solid var(--red);border-radius:14px;padding:16px 18px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:400}.stack tr{border-top:1px solid var(--line);padding-inline:14px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<section class="band" id="treaties"><div class="wrap">
+<span class="chip">Келісімдер</span>
+<h2 style="margin-top:14px">Қарусыздану келісімдері: жасалды, бірақ сақталмады</h2>
+<p class="lede">Қырғи қабақтың соңы мен 1990-шы жылдар — қару-жарақты бақылау келісімдерінің «алтын ғасыры». Бүгін олардың көбі тоқтатылды немесе мерзімі өтті. Бұл — қауіпсіздіктің неге әлсірегенін түсіндіретін маңызды себептердің бірі.</p>
+<figure class="ph3" style="margin-top:22px;aspect-ratio:21/8"><img src="img/treaty.webp" loading="lazy" alt="Ядролық зымыран модельдері мен глобус алдында келісімге қол қою" style="object-position:50% 60%"><figcaption><b>Келіссөз үстелінде</b>Қару жарысын тоқтатудың жолы — келісім (көркем бейне)</figcaption></figure>
+<div class="tw"><table class="stack"><thead><tr><th>Келісім</th><th>Жылы</th><th>Мәні</th><th>2026 жылғы жағдайы</th></tr></thead><tbody id="trt"></tbody></table></div>
+<div class="alert"><b>2026 жылғы бетбұрыс.</b> АҚШ пен Ресей арасындағы соңғы келісім — Жаңа СНВ — 2026 жылы 5 ақпанда күшін жойды. Осылайша 1972 жылдан бері алғаш рет екі ірі ядролық держава арсеналдарына заңды шектеу қалмады.</div>
+</div></section>
+<section class="band" id="conclusion"><div class="wrap">
+<span class="chip">Қорытынды</span>
+<h2 style="margin-top:14px">Әлемдегі қауіпсіздік артты ма? Негізгі тұжырымдар</h2>
+<div class="vs">
+<div class="box y"><h3 style="color:var(--green)">Иә, артты</h3><ul>
+<li>Ядролық оқтұмсықтар 70 мыңнан 12 мыңға дейін қысқарды.</li>
+<li>Алпауыттар арасындағы жаппай ядролық соғыс қаупі бәсеңдеді.</li>
+<li>Ондаған ел тәуелсіздік пен демократияға бейбіт жолмен қол жеткізді.</li>
+<li>БҰҰ бітімгершілік миссиялары мен халықаралық келісімдер көбейді.</li></ul></div>
+<div class="box n"><h3 style="color:var(--red)">Жоқ, қауіп түрін өзгертті</h3><ul>
+<li>Ішкі соғыстар мен геноцидтер: Босния, Руанда, Конго, Судан.</li>
+<li>Ядролық қару таралды: Үндістан, Пәкістан, Солтүстік Корея.</li>
+<li>Терроризм жаһандық қатерге айналды.</li>
+<li>2014 жылдан бері державалар бәсекесі қайта оралды; 2025 — рекорд жыл.</li></ul></div>
+</div>
+<div class="final"><h3>Қорытынды: ішінара иә, бірақ ұзаққа емес</h3>
+<p>Қырғи қабақ соғысының аяқталуы адамзатты ең үлкен қауіптен — екі алпауыт арасындағы ядролық соғыстан — едәуір алыстатты. 1990–2000-шы жылдары әлем бұрынғыдан қауіпсіз болды деуге негіз бар.</p>
+<p>Бірақ бұл қауіпсіздік біркелкі де, тұрақты да болмады. Бір үлкен қауіптің орнын көптеген жергілікті қауіптер басты, ал 2014 жылдан кейін ірі державалар бәсекесі қайта оралды. Бүгін ядролық арсеналдар қайта өсе бастады, ал соғыстар саны рекордқа жетті.</p>
+<p><b>Басты сабақ:</b> қауіпсіздік бір оқиғамен келмейді — оны келісімдер, институттар мен сенім арқылы үнемі қолдап отыру керек.</p></div>
+</div></section>
+
+<style>
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.terms details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0}
+.terms summary{cursor:pointer;list-style:none;padding:14px 16px;font-family:"PT Serif";font-weight:700;font-size:18px;color:var(--navy);display:flex;justify-content:space-between;gap:10px;min-height:44px;align-items:center}
+.terms summary::-webkit-details-marker{display:none}.terms summary::after{content:"+";color:var(--gold);font-size:22px;font-family:"Golos Text"}
+.terms details[open] summary::after{content:"−"}.terms details p{margin:0;padding:0 16px 16px;color:var(--ink);font-size:15px}
+.tfind{margin-top:18px;width:min(100%,420px);font:inherit;font-size:16px;padding:12px 16px;border-radius:999px;border:1.5px solid var(--gold2);background:#fff;min-height:46px}
+.disc2{margin-top:26px;background:var(--navy);color:#e9eefb;border-radius:22px;padding:clamp(20px,3vw,32px)}
+.disc2 h3{color:var(--gold2);font-size:24px;margin-bottom:12px}.disc2 ol{margin:0;padding-inline-start:22px;display:grid;gap:8px}
+@media(max-width:900px){.terms{grid-template-columns:1fr 1fr}}@media(max-width:560px){.terms{grid-template-columns:1fr}}
+</style>
+<section class="band" id="terms" style="background:var(--paper)"><div class="wrap">
+<div class="two"><div><span class="chip">Сөздік</span>
+<h2 style="margin-top:14px">Негізгі ұғымдар</h2>
+<p class="lede">Сабақта кездесетін терминдер. Ұғымды басып, анықтамасын ашыңыз немесе іздеу жолына жазыңыз.</p>
+<input class="tfind" id="tfind" type="search" placeholder="Ұғымды іздеу…" aria-label="Ұғымды іздеу"></div>
+<figure class="ph3" style="aspect-ratio:16/10"><img src="img/dict.webp" loading="lazy" alt="Ішінен алтын әлем картасы көтерілген ашық кітап"></figure></div>
+<div class="terms" id="termlist"></div>
+<div class="disc2"><h3>Талқылауға арналған сұрақтар</h3><ol>
+<li>Блоктар арасындағы «қатаң тәртіп» пен бүгінгі көпполюсті әлемнің қайсысы қауіпсіз? Неге?</li>
+<li>Украинаның Будапешт меморандумынан кейінгі тағдыры ядролық қарудан бас тартуға дайын басқа елдерге қалай әсер етуі мүмкін?</li>
+<li>Қазақстанның ядролық қарудан бас тартуы елге не берді? Қандай тәуекелдер болды?</li>
+<li>Қауіпсіздікті тек әскери күшпен өлшеуге бола ма, әлде экономика, климат, ақпарат қауіпсіздігі де маңызды ма?</li>
+</ol></div>
+</div></section>
+
+<style>
+.qwrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);align-items:start}.qimg{aspect-ratio:4/5;position:sticky;top:90px}
+@media(max-width:900px){.qwrap{grid-template-columns:1fr}.qimg{aspect-ratio:16/9;position:static}}
+.qz{margin:18px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px);box-shadow:0 14px 36px rgba(80,60,20,.1)}
+.qbar{height:8px;background:#efe4cb;border-radius:4px;overflow:hidden;margin-bottom:16px}.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
+.qn{color:var(--mut);font-size:14px}.qq{font-family:"PT Serif";font-size:clamp(20px,2.4vw,26px);color:var(--navy);margin:6px 0 16px;line-height:1.25}
+.qo{display:grid;gap:10px}
+.qo button{text-align:start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;min-height:48px;font-size:16px}
+.qo button:hover:not(:disabled){border-color:var(--gold)}
+.qo button.ok{background:#dcf2e5;border-color:#2f9e6e}.qo button.no{background:#f9dcdc;border-color:var(--red)}.qo button:disabled{cursor:default}
+.qx{margin-top:14px;padding:14px 16px;border-radius:14px;background:#f6efe2;display:none}.qx.on{display:block}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px;flex-wrap:wrap}
+.qbtn{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-weight:600;min-height:46px}.qbtn:disabled{opacity:.4;cursor:default}
+.qres{text-align:center}.qres strong{font-family:"PT Serif";font-size:clamp(48px,7vw,72px);color:var(--gold);display:block;line-height:1}
+</style>
+<section class="band" id="quiz"><div class="wrap">
+<div class="qwrap"><figure class="ph3 qimg"><img src="img/quiz.webp" loading="lazy" alt="Тарих кітабы, глобус және тест парағы бар үстел"></figure>
+<div><span class="chip">Тест</span><h2 style="margin-top:14px">Білімді тексер</h2><p class="lede">8 сұрақ. Жауапты таңдаған соң түсіндірме шығады.</p>
+<div class="qz" id="qz" aria-live="polite"></div></div></div>
+</div></section>
+<style>footer{background:var(--navy2);color:#b9c4dd;padding:28px max(4vw,16px);font-size:13.5px}footer a{color:var(--gold2)}</style>
+<footer><div class="wrap">Дереккөздер: <a href="https://www.sipri.org/yearbook/2026/08">SIPRI Yearbook 2026</a> · <a href="https://www.uu.se/en/press/press-releases/2026/2026-06-09-ucdp-record-number-of-conflicts-between-states">UCDP, Уппсала университеті</a> · <a href="https://fas.org/initiative/status-world-nuclear-forces/">FAS</a> · <a href="https://fas.org/publication/the-expiration-of-new-start/">FAS: Жаңа СНВ-ның аяқталуы</a>. Картадағы шекаралар қазіргі мемлекеттер бойынша, шамамен көрсетілген.</div></footer>
+
+<script>window.echarts={registerMap:function(n,g){window.WORLD_GEO=g}};</script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+{
+/* ---------- tiles ---------- */
+const TILES=[['intro','Кіріспе','Тақырыптың өзектілігі мен негізгі сұрақтары','linear-gradient(135deg,#f3e3bd,#e2c27a)','<path d="M50 18C40 12 20 12 10 15v42c10-3 30-3 40 3 10-6 30-6 40-3V15c-10-3-30-3-40 3z" fill="#fffaf0" stroke="#b8862e" stroke-width="2.5"/><path d="M50 18v42" stroke="#b8862e" stroke-width="2.5"/>'],
+['bipolar','Екіполярлы жүйе','АҚШ пен КСРО арасындағы жаһандық қарсыласу','linear-gradient(100deg,#c8323a 0 50%,#2a4f9c 50%)','<circle cx="50" cy="38" r="22" fill="#e2bd62"/><path d="M28 38h44M50 16v44" stroke="#14254a" stroke-width="2.5"/>'],
+['map','3D карта','Кезеңдер бойынша интерактивті глобус','radial-gradient(circle,#2a4f9c,#0c1833)','<circle cx="50" cy="38" r="26" fill="#14254a" stroke="#e2bd62" stroke-width="2.5"/><path d="M30 30c8 2 12-4 18 0s4 10 12 8M40 52c4-6 12-4 16-8" stroke="#e2bd62" stroke-width="5" fill="none" stroke-linecap="round"/>'],
+['security','Қауіпсіздік','Қырғи қабақ соғысынан кейінгі әлемдік қауіпсіздік','linear-gradient(135deg,#f6ead0,#e8d3a0)','<path d="M50 10 74 18v18c0 16-10 26-24 32-14-6-24-16-24-32V18z" fill="#14254a" stroke="#e2bd62" stroke-width="3"/><path d="M40 38l8 8 14-16" stroke="#e2bd62" stroke-width="4" fill="none"/>'],
+['conflicts','Аймақтық қақтығыстар','Жаңа қақтығыстардың пайда болуы және себептері','linear-gradient(160deg,#5a4a44,#c8323a)','<path d="M50 12l6 18 18 2-14 12 5 18-15-10-15 10 5-18-14-12 18-2z" fill="#ffc65c" stroke="#fff3d6" stroke-width="2"/>'],
+['conclusion','Қорытынды','Әлемдегі қауіпсіздік артты ма: негізгі тұжырымдар','linear-gradient(135deg,#f3e3bd,#dfe7f5)','<path d="M50 12v50M30 62h40M22 24h56" stroke="#b8862e" stroke-width="3"/><path d="M22 24l-10 20h20zM78 24l-10 20h20z" fill="#e2bd62" stroke="#b8862e" stroke-width="2"/>']];
+const IMG={intro:'img/berlin.webp',bipolar:'img/bipolar-card.webp',security:'img/security-card.webp',conflicts:'img/conflicts-card.webp',conclusion:'img/conclusion-card.webp'};
+document.getElementById('tiles').innerHTML=TILES.filter(t=>t[0]!=='map').map(t=>`<a class="tile" href="#${t[0]}"><div class="pic" style="background-image:url(${IMG[t[0]]}),${t[3]}"></div><div class="tx"><b>${t[1]}</b><span>${t[2]}</span><i>→</i></div></a>`).join('');
+
+/* ---------- menu ---------- */
+const drop=document.getElementById('drop'),burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.onclick=e=>{e.stopPropagation();const o=drop.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{if(!drop.contains(e.target)&&e.target!==burger){drop.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
+drop.onclick=e=>{if(e.target.closest('a'))drop.classList.remove('open')};
+const links=[...menu.querySelectorAll('a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((a,j)=>a.classList.toggle('on',j===i))}})},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>s&&io.observe(s));
+/* ---------- geo ---------- */
+const K=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+const AL={czechrep:'czechia',czechrepublic:'czechia',demrepcongo:'drcongo',democraticrepublicofthecongo:'drcongo',korea:'southkorea',republicofkorea:'southkorea',demrepkorea:'northkorea',unitedstatesofamerica:'unitedstates',bosniaandherz:'bosnia',bosniaandherzegovina:'bosnia',ssudan:'southsudan',laopdr:'laos',russianfederation:'russia',centralafricanrep:'car',centralafricanrepublic:'car',macedonia:'northmacedonia'};
+const key=n=>{const k=K(n);return AL[k]||k};
+const KZ={russia:'Ресей',unitedstates:'АҚШ',kazakhstan:'Қазақстан',ukraine:'Украина',belarus:'Беларусь',china:'Қытай',unitedkingdom:'Ұлыбритания',france:'Франция',germany:'Германия',india:'Үндістан',pakistan:'Пәкістан',israel:'Израиль',iran:'Иран',iraq:'Ирак',syria:'Сирия',afghanistan:'Ауғанстан',sudan:'Судан',georgia:'Грузия',poland:'Польша',northkorea:'Солтүстік Корея',southkorea:'Оңтүстік Корея',japan:'Жапония',turkey:'Түркия',uzbekistan:'Өзбекстан',kyrgyzstan:'Қырғызстан',tajikistan:'Тәжікстан',turkmenistan:'Түрікменстан',mongolia:'Моңғолия',cuba:'Куба',vietnam:'Вьетнам',yemen:'Йемен',rwanda:'Руанда',bosnia:'Босния',serbia:'Сербия',croatia:'Хорватия',drcongo:'Конго ДР',myanmar:'Мьянма',palestine:'Палестина',lebanon:'Ливан',libya:'Ливия',somalia:'Сомали',finland:'Финляндия',sweden:'Швеция',azerbaijan:'Әзербайжан',armenia:'Армения',moldova:'Молдова',thailand:'Тайланд',cambodia:'Камбоджа',canada:'Канада',italy:'Италия',spain:'Испания',southafrica:'Оңтүстік Африка',australia:'Австралия',egypt:'Мысыр',saudiarabia:'Сауд Арабиясы',ethiopia:'Эфиопия',mali:'Мали',niger:'Нигер',burkinafaso:'Буркина-Фасо',brazil:'Бразилия',mexico:'Мексика',argentina:'Аргентина',indonesia:'Индонезия',nigeria:'Нигерия',algeria:'Алжир',angola:'Ангола',norway:'Норвегия',greece:'Грекия',romania:'Румыния',hungary:'Венгрия',bulgaria:'Болгария',czechia:'Чехия',slovakia:'Словакия'};
+const set=s=>new Set(s.split(',').map(key));
+const C={blue:'#2f6fe0',sky:'#6fb6ff',red:'#d6323f',org:'#f08a3c',vio:'#8b5cf0',mint:'#22b07a',gold:'#f2b632'};
+const SOV='Russia,Ukraine,Belarus,Kazakhstan,Uzbekistan,Turkmenistan,Kyrgyzstan,Tajikistan,Georgia,Armenia,Azerbaijan,Moldova,Lithuania,Latvia,Estonia';
+const ERAS=[
+{tab:'1989–1991',title:'Екі блоктың соңғы күндері',sum:'1989 жылғы әлем: НАТО мен Варшава шартына бөлінген Еуропа. Үш жылдың ішінде бұл жүйе толық құлады.',
+ groups:[['НАТО (1989)',C.blue,set('United States,Canada,United Kingdom,France,Germany,Italy,Netherlands,Belgium,Luxembourg,Norway,Denmark,Iceland,Portugal,Spain,Greece,Turkey')],['АҚШ одақтастары',C.sky,set('Japan,South Korea,Australia,New Zealand,Philippines,Israel')],['КСРО және Варшава шарты',C.red,set(SOV+',Poland,Czechia,Slovakia,Hungary,Romania,Bulgaria')],['КСРО одақтастары',C.org,set('Cuba,Vietnam,Laos,Mongolia,North Korea,Afghanistan,Angola,Ethiopia,Mozambique,Nicaragua,Yemen,Syria')],['Қытай (дербес жол)',C.vio,set('China')]],
+ ev:[['1989','Берлин қабырғасы құлады',13.4,52.5,'9 қараша: Шығыс пен Батыс Германия арасындағы шекара ашылды. Бір жылдан кейін Германия бірікті.'],['1989','Мальта саммиті',14.5,35.9,'Буш пен Горбачёв Қырғи қабақ соғысының аяқталуын мәлімдеді.'],['1991','Варшава шарты таратылды',14.4,50.1,'1 шілде: Прагада кеңестік әскери блок ресми түрде жойылды.'],['1991','Семей полигоны жабылды',78.4,50.1,'29 тамыз: 40 жылда 450-ден астам ядролық сынақ өткен полигон Қазақстан шешімімен жабылды.'],['1991','Парсы шығанағы соғысы',47.9,29.4,'БҰҰ рұқсатымен құрылған коалиция Кувейтті Ирактан азат етті.'],['1991','КСРО ыдырады',37.6,55.75,'26 желтоқсан: 15 тәуелсіз мемлекет пайда болды. Екіполюсті әлем тарихта қалды.']]},
+{tab:'1992–2000',title:'Бейбітшілік үміті және жергілікті соғыстар',sum:'Ядролық қауіп азайды, бірақ бұрынғы блоктардың шетінде ішкі соғыстар мен геноцидтер өршіді.',
+ groups:[['Ішкі соғыстар мен геноцид',C.red,set('Bosnia,Croatia,Serbia,Kosovo,Rwanda,Somalia,Tajikistan,Russia,Dem. Rep. Congo,Angola,Sierra Leone,Liberia,Sri Lanka,Algeria,Afghanistan,Burundi')],['Аумақтық қақтығыстар',C.org,set('Armenia,Azerbaijan,Georgia,Moldova,Ethiopia,Eritrea')],['Ядролық қарудан бас тартты',C.mint,set('Kazakhstan,Ukraine,Belarus,South Africa')],['Жаңа ядролық сынақтар (1998)',C.vio,set('India,Pakistan')],['НАТО-ға кірді (1999)',C.blue,set('Poland,Czechia,Hungary')]],
+ ev:[['1992–95','Босния соғысы',18.4,43.85,'1995 жылы Сребреницада 8 мыңнан астам адам қырылды.'],['1994','Руандадағы геноцид',29.9,-1.95,'100 күнде шамамен 800 мың адам өлтірілді.'],['1994','Будапешт меморандумы',19.04,47.5,'Украина, Беларусь, Қазақстан ядролық қарудан бас тартып, қауіпсіздік кепілдіктерін алды.'],['1995','Қазақстан ядролық қарудан арылды',71.4,51.1,'Сәуірде соңғы ядролық оқтұмсық елден шығарылды.'],['1994–2000','Шешен соғыстары',45.7,43.3,'Екі соғыс ондаған мың бейбіт тұрғынның өмірін алды.'],['1992–97','Тәжікстандағы азамат соғысы',68.8,38.55,'Орталық Азиядағы ең қанды қақтығыс: 50–100 мың адам қаза тапты.'],['1998–2003','Конгодағы соғыс',25,-2,'Тоғыз мемлекет қатысқан соғыс пен оның салдары миллиондаған адамның өліміне әкелді.'],['1999','НАТО Югославияны бомбалады',21,42.6,'БҰҰ рұқсатынсыз жүргізілген операция Ресеймен қатынасты суытты.']]},
+{tab:'2001–2014',title:'Терроризм және жаңа соғыстар',sum:'Қауіп енді лаңкестік желілерден де келді. Араб көктемі мен Қырым оқиғалары тәртіпті одан әрі шайқалтты.',
+ groups:[['АҚШ бастаған интервенциялар',C.org,set('Afghanistan,Iraq,Libya')],['Азамат соғыстары / лаңкестік',C.red,set('Syria,Yemen,Somalia,Mali,Nigeria,Pakistan,Sudan,South Sudan,Central African Rep.')],['Ресеймен қақтығыстар',C.gold,set('Georgia,Ukraine')],['Жаңа ядролық қауіп',C.vio,set('North Korea,Iran')]],
+ ev:[['2001','11 қыркүйек шабуылы',-74,40.7,'Нью-Йорк пен Вашингтондағы терактілерде 3 мыңға жуық адам қаза тапты.'],['2001–21','Ауғанстан соғысы',69.2,34.5,'20 жылдық соғыс «Талибанның» билікке қайта оралуымен аяқталды.'],['2003','Ирак соғысы',44.4,33.3,'БҰҰ рұқсатынсыз басталған соғыс аймақты ұзақ уақыт тұрақсыздандырды.'],['2006','Солтүстік Кореяның ядролық сынағы',129.1,41.3,'Қырғи қабақтан кейін ядролық қаруға ие болған жаңа мемлекет.'],['2008','Ресей–Грузия соғысы',43.9,42.2,'1991 жылдан кейінгі Еуропадағы алғашқы мемлекетаралық соғыс.'],['2011','Сириядағы азамат соғысы',36.3,33.5,'Жүз мыңдаған адам қаза тауып, миллиондаған босқын пайда болды.'],['2014','Қырым аннексиясы',34.1,44.95,'Еуропада шекараны күшпен өзгерту — Будапешт меморандумының бұзылуы.'],['2014','ИГИЛ Мосулды басып алды',43.1,36.3,'Лаңкестік ұйым Ирак пен Сирияда «халифат» жариялады.']]},
+{tab:'2022–2025',title:'Державалар бәсекесінің қайта оралуы',sum:'2025 жылы UCDP 65 қақтығыс тіркеді, оның 8-і мемлекетаралық — 1946 жылдан бергі ең көп.',
+ groups:[['Мемлекетаралық қақтығыс',C.red,set('Russia,Ukraine,Israel,Iran,India,Pakistan,Syria,Thailand,Cambodia,Afghanistan,Yemen')],['Ішкі соғыстар',C.org,set('Sudan,Myanmar,Dem. Rep. Congo,Mali,Burkina Faso,Niger,Ethiopia,Somalia,Haiti,Palestine,Lebanon,Nigeria,South Sudan')],['НАТО-ның жаңа мүшелері',C.blue,set('Finland,Sweden')]],
+ ev:[['2022','Ресейдің Украинаға басып кіруі',30.5,50.45,'Екінші дүниежүзілік соғыстан кейінгі Еуропадағы ең ірі соғыс.'],['2023','Судандағы соғыс',25.35,13.63,'2025 жылы Эль-Фашердегі бейбіт тұрғындарға қарсы зорлық тарихи масштабқа жетті.'],['2023','Газадағы соғыс',34.45,31.5,'Соғыс бүкіл Таяу Шығысқа тарады: Ливан, Йемен, Сирия.'],['2025','Израиль–Иран соғысы',51.4,35.7,'Маусымда екі ел тікелей әскери соққылар алмасты.'],['2025','Үндістан–Пәкістан қақтығысы',74.8,34.1,'Ядролық қаруы бар екі көршінің арасындағы әскери шиеленіс.'],['2025','Тайланд–Камбоджа',103.5,14.4,'Шекаралық қақтығыс қайта тұтанды.'],['2021–','Мьянмадағы азамат соғысы',96.1,19.75,'Әскери төңкерістен кейінгі соғыс елдің көп бөлігін қамтыды.']]},
+{tab:'Ядролық арсенал',title:'Ядролық оқтұмсықтар, 2026',sum:'Алтын бағандардың биіктігі — ел арсеналының көлемі. 2026 жылы әлемде шамамен 12 187 оқтұмсық бар, оның 83%-ы АҚШ пен Ресейде.',nuke:true,
+ groups:[['Ядролық мемлекеттер',C.red,set('Russia,United States,China,France,United Kingdom,India,Pakistan,Israel,North Korea')],['Ядролық қарудан бас тартқандар',C.mint,set('Kazakhstan,Ukraine,Belarus,South Africa')]],
+ ev:[['≈5 450','Ресей',37.6,55.75,'Әлемдегі ең ірі ядролық арсенал (SIPRI 2026).',5450],['5 042','АҚШ',-98,39,'Оның 1 770-і орналастырылған (SIPRI 2026).',5042],['620','Қытай',104,35,'Ең жылдам өсіп келе жатқан арсенал.',620],['≈290','Франция',2.3,46.6,'Еуропадағы тәуелсіз ядролық күш.',290],['≈225','Ұлыбритания',-1.5,52.5,'Сүңгуір қайықтардағы ядролық тежеу күші.',225],['190','Үндістан',78,22,'Арсеналы баяу өсуде.',190],['170','Пәкістан',69,30,'1998 жылы алғашқы сынақ.',170],['90','Израиль',35,31.4,'Ресми түрде мойындамайды; SIPRI бағалауы.',90],['60','Солтүстік Корея',127,40,'2025 жылғы 50-ден 60-қа өсті.',60],['0','Қазақстан',67,48,'1995 жылы ядролық қарудан толық арылды.',0]]}];
+
+let feats=[];
+function dec(s,o,sc){const r=[];let px=o[0],py=o[1];for(let i=0;i<s.length;i+=2){let x=s.charCodeAt(i)-64,y=s.charCodeAt(i+1)-64;x=(x>>1)^(-(x&1));y=(y>>1)^(-(y&1));x+=px;y+=py;px=x;py=y;r.push([x/sc,y/sc])}return r}
+function fixPoly(p){if(d3.geoArea({type:'Polygon',coordinates:p})>2*Math.PI)p.forEach(r=>r.reverse());return p}
+try{const g=window.WORLD_GEO;if(g){const sc=g.UTF8Scale||1024;feats=g.features.map(f=>{const gm=f.geometry;let co=gm.coordinates;
+ if(g.UTF8Encoding){if(gm.type==='Polygon')co=co.map((r,i)=>dec(r,gm.encodeOffsets[i],sc));else co=co.map((p,j)=>p.map((r,i)=>dec(r,gm.encodeOffsets[j][i],sc)))}
+ co=gm.type==='Polygon'?fixPoly(co):co.map(fixPoly);const n=f.properties.name;return{type:'Feature',properties:{name:n,k:key(n)},geometry:{type:gm.type,coordinates:co}}})}}catch(e){feats=[]}
+
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const HUBS=[[-77,38.9],[37.6,55.75],[13.4,52.5],[2.3,48.9],[116.4,39.9],[71.4,51.1],[31.2,30],[77.2,28.6],[-46.6,-23.5],[18.4,-33.9],[139.7,35.7],[-74,40.7]];
+const ARCS=[[0,2],[2,1],[1,5],[5,4],[4,10],[2,6],[6,7],[7,5],[11,8],[8,9],[9,6],[0,11],[3,2]];
+const PINS=[['Бейбітшілік',37.6,55.75,'#2f9e6e','✓'],['Қауіпсіздік',13.4,52.5,'#14254a','◆'],['Келіссөз',-38,20,'#2a4f9c','⇄'],['Қақтығыс',44,33,'#c8323a','✸'],['Қауіп',96,20,'#c8323a','!']];
+
+function Globe(cv,o){
+ const ctx=cv.getContext('2d'),proj=d3.geoOrthographic().clipAngle(90).precision(.4),path=d3.geoPath(proj,ctx),grat=d3.geoGraticule10();
+ const S={W:0,H:0,R:0,zoom:1,rot:o.rot||[-30,-30,0],era:-1,sel:-1,hover:null,auto:!RM,anim:null,drag:null};
+ const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);S.W=r.width;S.H=r.height;cv.width=S.W*d;cv.height=S.H*d;ctx.setTransform(d,0,0,d,0,0)};
+ const ro=new ResizeObserver(size);ro.observe(cv);
+ const colorOf=k=>{if(o.colors&&o.colors[k])return o.colors[k];if(S.era<0)return null;for(const g of ERAS[S.era].groups)if(g[2].has(k))return g[1];return null};
+ const P=(lon,lat,h=0)=>{const r=d3.geoRotation(S.rot)([lon,lat]),l=r[0]*Math.PI/180,p=r[1]*Math.PI/180,cx=S.W/2,cy=S.H/2+(o.dy||0);return{x:cx+S.R*(1+h)*Math.cos(p)*Math.sin(l),y:cy-S.R*(1+h)*Math.sin(p),z:Math.cos(p)*Math.cos(l)}};
+ function label(s,x,y,strong){ctx.font=(strong?'600 14px':'500 12.5px')+' "Golos Text",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(s).width+18;x=Math.max(w/2+4,Math.min(S.W-w/2-4,x));
+  ctx.fillStyle='rgba(255,250,240,.97)';ctx.strokeStyle='#e2bd62';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(x-w/2,y-13,w,26,8);ctx.fill();ctx.stroke();ctx.fillStyle='#14254a';ctx.fillText(s,x,y)}
+ function draw(t){
+  const {W,H}=S;if(!W)return;const cx=W/2,cy=H/2+(o.dy||0);S.R=Math.min(W,H-(o.pad||0))*(o.k||.44)*S.zoom;const R=S.R;proj.scale(R).translate([cx,cy]).rotate(S.rot);
+  ctx.clearRect(0,0,W,H);
+  let g=ctx.createRadialGradient(cx,cy,R*.92,cx,cy,R*1.2);g.addColorStop(0,'rgba(242,200,110,.55)');g.addColorStop(1,'rgba(242,200,110,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*1.2,0,7);ctx.fill();
+  g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.05,cx,cy,R);g.addColorStop(0,'#3d6bb8');g.addColorStop(.55,'#183466');g.addColorStop(1,'#0b1a3c');ctx.fillStyle=g;ctx.beginPath();path({type:'Sphere'});ctx.fill();
+  ctx.strokeStyle='rgba(226,189,98,.16)';ctx.lineWidth=.7;ctx.beginPath();path(grat);ctx.stroke();
+  const lg=ctx.createLinearGradient(cx-R,cy-R,cx+R,cy+R);lg.addColorStop(0,'#fbe6a6');lg.addColorStop(.5,'#e2bd62');lg.addColorStop(1,'#b8862e');
+  for(const f of feats){const c=colorOf(f.properties.k),h=S.hover===f;ctx.beginPath();path(f);ctx.fillStyle=c||(S.era<0?lg:'#eadcb4');ctx.fill();if(h){ctx.fillStyle='rgba(255,255,255,.28)';ctx.fill()}
+   ctx.strokeStyle=h?'#fff':(S.era<0?'rgba(140,96,30,.55)':'rgba(20,37,74,.55)');ctx.lineWidth=h?1.8:.6;ctx.stroke()}
+  if(o.hero){ctx.lineWidth=1.6;for(const [a,b] of ARCS){const A=HUBS[a],B=HUBS[b];ctx.strokeStyle='rgba(255,214,120,.85)';ctx.beginPath();path({type:'LineString',coordinates:[A,B]});ctx.stroke();
+    const k=((t/4000)+a*.13)%1,m=d3.geoInterpolate(A,B)(k),p=P(m[0],m[1]);if(p.z>0){ctx.fillStyle='#fff5d1';ctx.beginPath();ctx.arc(p.x,p.y,2.6,0,7);ctx.fill()}}
+   for(const h of HUBS){const p=P(h[0],h[1]);if(p.z<=0)continue;ctx.fillStyle='rgba(255,240,190,.35)';ctx.beginPath();ctx.arc(p.x,p.y,7,0,7);ctx.fill();ctx.fillStyle='#fff6d8';ctx.beginPath();ctx.arc(p.x,p.y,3.4,0,7);ctx.fill()}}
+  g=ctx.createRadialGradient(cx-R*.4,cy-R*.45,R*.05,cx,cy,R*1.02);g.addColorStop(0,'rgba(255,255,255,.22)');g.addColorStop(.45,'rgba(255,255,255,0)');g.addColorStop(.82,'rgba(0,0,20,.12)');g.addColorStop(1,'rgba(0,0,20,.5)');ctx.fillStyle=g;ctx.beginPath();path({type:'Sphere'});ctx.fill();
+  ctx.strokeStyle='rgba(242,200,110,.8)';ctx.lineWidth=1.5;ctx.beginPath();path({type:'Sphere'});ctx.stroke();
+  {for(const [n,lo,la,c,s] of (o.pins||(o.hero?PINS:[]))){const p=P(lo,la,.1),b=P(lo,la);if(b.z<=.15)continue;const r=Math.max(13,R*.07);
+    ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(p.x,p.y);ctx.stroke();
+    ctx.fillStyle=c;ctx.strokeStyle='#f3d58a';ctx.lineWidth=3;ctx.beginPath();ctx.arc(p.x,p.y-r,r,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#fff';ctx.font=`700 ${r}px "Golos Text",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,p.x,p.y-r+1);
+    if(W>420)label(n,p.x,p.y-r*2-16,false)}}
+  if(S.era>=0){const E=ERAS[S.era];
+   if(E.nuke)E.ev.forEach((e,i)=>{if(!e[5])return;const b=P(e[2],e[3]);if(b.z<=.05)return;const h=.05+Math.sqrt(e[5]/5450)*.55,p=P(e[2],e[3],h);
+    const gr=ctx.createLinearGradient(b.x,b.y,p.x,p.y);gr.addColorStop(0,'#b8862e');gr.addColorStop(1,'#ffe7a3');ctx.strokeStyle=gr;ctx.lineCap='round';ctx.lineWidth=i===S.sel?9:6;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(p.x,p.y);ctx.stroke();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,i===S.sel?5:3.5,0,7);ctx.fill();label(e[0],p.x,p.y-16,i===S.sel)});
+   E.ev.forEach((e,i)=>{if(E.nuke&&e[5])return;const p=P(e[2],e[3]);if(p.z<=0)return;const on=i===S.sel,pr=((t/1100)+i*.37)%1;
+    ctx.strokeStyle=`rgba(255,230,160,${(1-pr)*.9})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,4+pr*(on?24:15),0,7);ctx.stroke();
+    ctx.fillStyle=on?'#f2b632':'#fff';ctx.strokeStyle='#14254a';ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(p.x,p.y,on?7:5,0,7);ctx.fill();ctx.stroke();if(on)label(e[1],p.x,p.y-20,true)})}
+  if(!feats.length){ctx.fillStyle='#fff';ctx.font='13px "Golos Text"';ctx.textAlign='center';ctx.fillText('Ел шекаралары жүктелмеді',cx,H-14)}
+ }
+ const fly=(lon,lat)=>{const a=S.rot.slice(),b=[-lon,-Math.max(-55,Math.min(55,lat))+6,0];let d=((b[0]-a[0]+540)%360)-180;b[0]=a[0]+d;S.anim={s:performance.now(),i:d3.interpolate(a,b)}};
+ const tick=t=>{if(S.auto&&!S.drag&&!S.anim){if(o.wobble)S.rot[0]=o.rot[0]+Math.sin(t/2600)*o.wobble;else S.rot[0]+=o.speed||.12}if(S.anim){const k=Math.min(1,(t-S.anim.s)/1100);S.rot=S.anim.i(d3.easeCubicInOut(k));if(k>=1)S.anim=null}draw(t);requestAnimationFrame(tick)};
+ requestAnimationFrame(tick);
+ const host=o.host||cv;
+ host.addEventListener('pointerdown',e=>{if(e.target!==cv)return;S.drag={x:e.clientX,y:e.clientY,r:S.rot.slice()};if(!o.hero)S.auto=false;cv.setPointerCapture(e.pointerId)});
+ host.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+  if(S.drag){const s=90/S.R;S.rot=[S.drag.r[0]+(e.clientX-S.drag.x)*s,Math.max(-80,Math.min(80,S.drag.r[1]-(e.clientY-S.drag.y)*s)),0];S.anim=null;if(o.tip)o.tip.style.opacity=0;return}
+  if(!o.tip||e.pointerType!=='mouse')return;const ll=proj.invert([x,y]);let f=null;if(ll&&d3.geoDistance(ll,[-S.rot[0],-S.rot[1]])<Math.PI/2)f=feats.find(ft=>d3.geoContains(ft,ll))||null;S.hover=f;
+  if(f){const k=f.properties.k,E=ERAS[S.era],gp=E&&E.groups.find(g=>g[2].has(k)),nk=E&&E.nuke&&E.ev.find(v=>KZ[k]===v[1]);let s=KZ[k]||f.properties.name;if(nk)s+=' · '+nk[0]+' оқтұмсық';else if(gp)s+=' · '+gp[0];
+   o.tip.textContent=s;o.tip.style.opacity=1;o.tip.style.left=Math.max(6,Math.min(x+14,S.W-o.tip.offsetWidth-6))+'px';o.tip.style.top=(y+16)+'px'}else o.tip.style.opacity=0});
+ const end=()=>{S.drag=null};host.addEventListener('pointerup',end);host.addEventListener('pointercancel',end);host.addEventListener('pointerleave',()=>{S.hover=null;if(o.tip)o.tip.style.opacity=0});
+ return{S,fly}}
+
+/* hero globe */
+const HC={unitedstates:'#2f6fe0',canada:'#5d8fe8'};SOV.split(',').forEach(n=>HC[key(n)]='#d6323f');['Poland','Czechia','Slovakia','Hungary','Romania','Bulgaria'].forEach(n=>HC[key(n)]='#e0626a');
+Globe(document.getElementById('hcv'),{hero:true,colors:HC,rot:[-20,-35,0],k:.46,dy:0,speed:.1});
+
+/* map globe */
+const G=Globe(document.getElementById('cv'),{host:document.getElementById('globe'),tip:document.getElementById('tip'),k:.43,dy:22,pad:70});
+document.getElementById('zin').onclick=()=>{G.S.zoom=Math.min(2.6,G.S.zoom*1.25)};document.getElementById('zout').onclick=()=>{G.S.zoom=Math.max(.7,G.S.zoom/1.25)};
+const tabs=document.getElementById('tabs'),evs=document.getElementById('events');
+tabs.innerHTML=ERAS.map((e,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${e.tab}</button>`).join('');
+tabs.onclick=e=>{const b=e.target.closest('button');if(b)setEra(+b.dataset.i)};
+function setEra(i){G.S.era=i;G.S.sel=-1;const E=ERAS[i];[...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ document.getElementById('ptitle').textContent=E.title;document.getElementById('psum').textContent=E.sum;
+ document.getElementById('legend').innerHTML=E.groups.map(g=>`<span><b style="background:${g[1]}"></b>${g[0]}</span>`).join('')+(E.nuke?'<span><b style="background:linear-gradient(#ffe7a3,#b8862e)"></b>Баған биіктігі — оқтұмсық саны</span>':'<span><b style="background:#fff;border:2px solid #14254a;border-radius:50%"></b>Оқиға орны</span>');
+ evs.innerHTML=E.ev.map((e,j)=>`<button data-j="${j}"><span class="y">${e[0]}</span><span class="t">${e[1]}</span><span class="d">${e[4]}</span></button>`).join('');
+ const c=E.ev[Math.floor(E.ev.length/2)];G.fly(c[2],c[3])}
+evs.onclick=e=>{const b=e.target.closest('button');if(!b)return;G.S.sel=+b.dataset.j;G.S.auto=false;[...evs.children].forEach((x,j)=>x.setAttribute('aria-current',j===G.S.sel));const v=ERAS[G.S.era].ev[G.S.sel];G.fly(v[2],v[3])};
+setEra(0);
+
+/* charts */
+const CF=[[1989,47],[1990,49],[1991,52],[1992,51],[1994,47],[1996,40],[1998,38],[2000,37],[2002,32],[2004,32],[2006,33],[2008,37],[2010,31],[2012,32],[2014,41],[2016,53],[2018,52],[2020,56],[2022,56],[2023,59],[2024,61],[2025,65]];
+const s1=document.getElementById('ch1');
+const d1=()=>{const W=s1.clientWidth,H=s1.clientHeight,m={l:34,r:14,t:18,b:28},x=d3.scaleLinear([1989,2025],[m.l,W-m.r]),y=d3.scaleLinear([20,70],[H-m.b,m.t]);
+ const ln=d3.line().x(d=>x(d[0])).y(d=>y(d[1])).curve(d3.curveMonotoneX),ar=d3.area().x(d=>x(d[0])).y0(H-m.b).y1(d=>y(d[1])).curve(d3.curveMonotoneX);
+ const xt=W<520?[1991,2008,2025]:[1991,2000,2008,2014,2022,2025];
+ s1.innerHTML=`<defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c8323a" stop-opacity=".35"/><stop offset="1" stop-color="#c8323a" stop-opacity="0"/></linearGradient></defs>`+
+ `<rect x="${x(1989)}" y="${m.t}" width="${x(1992)-x(1989)}" height="${H-m.t-m.b}" fill="rgba(47,158,110,.1)"/><rect x="${x(2014)}" y="${m.t}" width="${x(2025)-x(2014)}" height="${H-m.t-m.b}" fill="rgba(200,50,58,.08)"/>`+
+ [30,40,50,60,70].map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#e6d9bd"/><text x="${m.l-8}" y="${y(v)+4}" fill="#5d6378" font-size="12" text-anchor="end">${v}</text>`).join('')+
+ xt.map(v=>`<text x="${x(v)}" y="${H-8}" fill="#5d6378" font-size="12" text-anchor="middle">${v}</text>`).join('')+
+ `<path d="${ar(CF)}" fill="url(#ga)"/><path d="${ln(CF)}" fill="none" stroke="#c8323a" stroke-width="2.6"/>`+
+ `<circle cx="${x(2025)}" cy="${y(65)}" r="5" fill="#14254a"/><text x="${x(2025)-8}" y="${y(65)-10}" fill="#14254a" font-size="13" font-weight="700" text-anchor="end">2025: 65 — рекорд</text>`+
+ `<circle cx="${x(2010)}" cy="${y(31)}" r="4" fill="#2f9e6e"/><text x="${x(2010)}" y="${y(31)+20}" fill="#2f9e6e" font-size="12" text-anchor="middle">ең төменгі деңгей</text>`+
+ (W>=520?`<text x="${x(1990.5)}" y="${m.t+14}" fill="#2f9e6e" font-size="12" text-anchor="middle">КСРО ыдырауы</text><text x="${x(2019.5)}" y="${m.t+14}" fill="#c8323a" font-size="12" text-anchor="middle">Қырымнан кейін</text>`:'')};
+const ro1=new ResizeObserver(d1);ro1.observe(s1);
+const WH=[[1986,70300],[1991,55000],[2000,31500],[2010,22600],[2017,14900],[2026,12187]];
+document.getElementById('bars').innerHTML=WH.map(d=>`<div class="bar"><span>${d[0]}</span><div class="tr"><div class="fl" style="width:${d[1]/703}%;${d[0]===2026?'background:linear-gradient(90deg,#b8862e,#e2bd62)':''}"></div></div><span class="v">${d[0]===2026?'':'≈'}${d[1].toLocaleString('ru-RU')}</span></div>`).join('');
+
+/* treaties */
+const TR=[['Ядролық қаруды таратпау шарты (ДНЯО)','1968','Ядролық қарудың жаңа елдерге таралуын тоқтату; 1995 жылы мерзімсіз ұзартылды','g','Әрекет етеді'],
+['Орта және кіші қашықтықтағы зымырандар туралы шарт (РСМД)','1987','Құрлықтағы 500–5500 км зымырандардың тұтас класын жойды','r','2019 жылы тоқтатылды'],
+['Еуропадағы әскери күштер туралы шарт (ДОВСЕ)','1990','Еуропадағы танк, артиллерия, ұшақ санын шектеді','r','2023 жылы тоқтатылды'],
+['Стратегиялық шабуыл қаруын қысқарту (СНВ-1)','1991','Алғаш рет стратегиялық арсеналдарды нақты қысқартты','a','2009 жылы мерзімі бітті'],
+['Ашық аспан туралы шарт','1992','Бір-бірінің аумағының үстінен бақылау ұшулары','r','АҚШ (2020) мен Ресей (2021) шықты'],
+['Ядролық сынақтарға жаппай тыйым салу (ДВЗЯИ)','1996','Кез келген ядролық жарылысқа тыйым','a','Күшіне енбеген'],
+['Жаңа СНВ','2010','Әр тарапқа 1 550 орналастырылған оқтұмсық шегі','r','2026 жылы 5 ақпанда мерзімі бітті'],
+['Ядролық қаруға тыйым салу шарты (ЯҚТШ)','2017','Ядролық қаруға толық тыйым; Қазақстан — қатысушы','g','2021 жылдан әрекет етеді (ядролық державаларсыз)']];
+document.getElementById('trt').innerHTML=TR.map(t=>`<tr><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td><span class="st ${t[3]}">${t[4]}</span></td></tr>`).join('');
+
+/* terms */
+const TM=[['Қырғи қабақ соғысы','1947–1991 жылдардағы АҚШ пен КСРО арасындағы тікелей соғыссыз жаһандық қарсыласу: қару жарысы, идеология, ықпал үшін күрес.'],
+['Екіполюсті жүйе','Әлемдік саясатты екі алпауыт (АҚШ және КСРО) мен олардың блоктары айқындайтын халықаралық тәртіп.'],
+['Бірполюсті әлем','1991 жылдан кейінгі АҚШ жалғыз супердержава болып қалған кезең.'],
+['Көпполюсті әлем','Бірнеше ықпалды орталық (АҚШ, Қытай, Ресей, ЕО, Үндістан т.б.) бәсекелесетін қазіргі жүйе.'],
+['Ядролық тежеу','Қарсыласты жауап соққысының қаупімен шабуылдан ұстап тұру саясаты.'],
+['Прокси-соғыс','Алпауыттар тікелей емес, басқа елдер немесе топтар арқылы соғысатын қақтығыс (Корея, Вьетнам, Ауғанстан).'],
+['Қарусыздану','Қару-жарақтың санын келісім арқылы азайту немесе толық жою.'],
+['Ядролық таралу','Ядролық қарудың жаңа мемлекеттерге немесе топтарға тарауы.'],
+['НАТО','1949 жылы құрылған Солтүстік Атлант шарты ұйымы — АҚШ бастаған әскери-саяси одақ.'],
+['Варшава шарты','1955–1991 жылдардағы КСРО бастаған социалистік елдердің әскери одағы.'],
+['Мемлекетаралық қақтығыс','Екі немесе одан көп мемлекеттің қарулы күштері арасындағы соғыс.'],
+['Терроризм','Саяси мақсатқа жету үшін бейбіт тұрғындарға қарсы зорлық-зомбылық пен қорқытуды қолдану.']];
+const tl=document.getElementById('termlist'),tf=document.getElementById('tfind');
+const rt=()=>{const q=tf.value.trim().toLowerCase();tl.innerHTML=TM.filter(t=>!q||(t[0]+' '+t[1]).toLowerCase().includes(q)).map(t=>`<details><summary>${t[0]}</summary><p>${t[1]}</p></details>`).join('')||'<p style="color:var(--mut)">Ештеңе табылмады.</p>'};
+tf.addEventListener('input',rt);rt();
+
+/* quiz */
+const QZ=[['КСРО қай жылы ыдырады?',['1989','1991','1993','1995'],1,'1991 жылы 26 желтоқсанда КСРО ресми түрде өмір сүруін тоқтатты.'],
+['Семей ядролық полигоны қашан жабылды?',['1989 жылы 9 қарашада','1991 жылы 29 тамызда','1995 жылы сәуірде','2006 жылы 8 қыркүйекте'],1,'29 тамыз кейін БҰҰ шешімімен Ядролық сынақтарға қарсы халықаралық күн болды.'],
+['Берлин қабырғасы қай жылы құлады?',['1985','1987','1989','1991'],2,'1989 жылы 9 қарашада — Қырғи қабақ соғысы аяқталуының символы.'],
+['Ядролық оқтұмсықтар саны 1986 жылғы шыңнан бері шамамен қаншаға азайды?',['20%','50%','83%','99%'],2,'≈70 300-ден 2026 жылғы 12 187-ге дейін — шамамен 83%.'],
+['1994 жылы Руандада не болды?',['Азамат соғысы аяқталды','Геноцид','Демократиялық сайлау','НАТО операциясы'],1,'100 күн ішінде шамамен 800 мың адам өлтірілді.'],
+['2025 жылы UCDP неше мемлекетаралық қақтығыс тіркеді?',['2','4','8','15'],2,'Бұл 1946 жылдан бергі ең жоғары көрсеткіш.'],
+['АҚШ пен Ресей арасындағы соңғы ядролық келісім — Жаңа СНВ — қашан аяқталды?',['2019','2021','2023','2026'],3,'2026 жылы 5 ақпанда мерзімі бітті; арсеналдарға заңды шектеу қалмады.'],
+['Орталық Азиядағы ядролық қарудан азат аймақ туралы шарт қалай аталады?',['Будапешт меморандумы','Семей шарты','Астана декларациясы','Алматы хартиясы'],1,'2006 жылы Семейде бес Орталық Азия елі қол қойды.']];
+const qz=document.getElementById('qz');let qi=0,sc=0,ans=-1;
+function qr(){if(qi>=QZ.length){const p=Math.round(sc/QZ.length*100);qz.innerHTML=`<div class="qres"><strong>${sc} / ${QZ.length}</strong><p class="qq">${p>=85?'Тамаша! Тақырыпты жақсы меңгергенсің.':p>=50?'Жақсы нәтиже! Бірнеше тақырыпты қайталап шық.':'Сайтты тағы бір оқып, қайта тапсырып көр.'}</p><button class="qbtn" id="qre">Қайта бастау</button></div>`;document.getElementById('qre').onclick=()=>{qi=0;sc=0;ans=-1;qr()};return}
+ const q=QZ[qi];qz.innerHTML=`<div class="qbar"><i style="width:${qi/QZ.length*100}%"></i></div><div class="qn">${qi+1}-сұрақ / ${QZ.length} · Ұпай: ${sc}</div><div class="qq">${q[0]}</div><div class="qo">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><div class="qx" id="qx"></div><div class="qnav"><span></span><button class="qbtn" id="qnext" disabled>${qi===QZ.length-1?'Нәтиже':'Келесі →'}</button></div>`;
+ qz.querySelector('.qo').onclick=e=>{const b=e.target.closest('button');if(!b||ans>=0)return;ans=+b.dataset.j;const bs=[...qz.querySelectorAll('.qo button')];bs.forEach(x=>x.disabled=true);bs[q[2]].classList.add('ok');if(ans===q[2])sc++;else b.classList.add('no');
+  const x=document.getElementById('qx');x.innerHTML=(ans===q[2]?'<b style="color:#1f6b40">Дұрыс!</b> ':'<b style="color:#9b1f2a">Қате.</b> ')+q[3];x.classList.add('on');document.getElementById('qnext').disabled=false};
+ document.getElementById('qnext').onclick=()=>{qi++;ans=-1;qr()}}
+qr();
+
+/* kz globe */
+const KC={kazakhstan:'#00a3c4',uzbekistan:'#8fd9e8',kyrgyzstan:'#8fd9e8',tajikistan:'#8fd9e8',turkmenistan:'#8fd9e8'};
+Globe(document.getElementById('kzcv'),{colors:KC,rot:[-68,-40,0],k:.44,wobble:28,pins:[['Семей полигоны',78.4,50.1,'#c8323a','✸']]});
+/* 3D tilt */
+if(!RM&&matchMedia('(hover:hover)').matches){document.querySelectorAll('.tile,.pg,.tl article,.box,.kzn div,.kzhero').forEach(el=>{el.classList.add('tilt');
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateZ(6px)`});
+ el.addEventListener('pointerleave',()=>{el.style.transform=''})})}
+}
+</script>
+</body>
+</html>
