@@ -72,9 +72,9 @@ background:linear-gradient(90deg,#d9c39a 0%,#f7ecd6 6%,#fbf4e4 46%,#d9c7a2 50%,#
 </style>
 <div class="topw"><header class="top">
 <a class="logo" href="#home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#e2bd62" stroke-width="2"/><ellipse cx="16" cy="16" rx="6" ry="13" fill="none" stroke="#e2bd62" stroke-width="2"/><path d="M3 16h26M5 9h22M5 23h22" stroke="#e2bd62" stroke-width="2"/></svg>Әлем тарихы</a>
-<nav class="menu" id="menu"><a href="#home" class="on">Басты бет</a><a href="#intro">Тақырып</a><a href="#map">3D карта</a><a href="#security">Талдау</a><a href="#conclusion">Қорытынды</a><a href="#quiz">Тест</a></nav>
+<nav class="menu" id="menu"><a href="#home" class="on">Басты бет</a><a href="#intro">Тақырып</a><a href="#map">3D карта</a><a href="#conclusion">Қорытынды</a><a href="#quiz">Тест</a></nav>
 <button class="icb" id="burger" aria-label="Толық мәзір" aria-expanded="false"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M1 2h18M1 8h18M1 14h18" stroke="currentColor" stroke-width="2"/></svg></button>
-<div class="drop" id="drop"><a href="#home">Басты бет</a><a href="#intro">Кіріспе</a><a href="#bipolar">Екіполярлы жүйе</a><a href="#map">3D карта</a><a href="#security">Қауіпсіздік</a><a href="#conflicts">Аймақтық қақтығыстар</a><a href="#kz">Қазақстан</a><a href="#treaties">Келісімдер</a><a href="#conclusion">Қорытынды</a><a href="#terms">Сөздік</a><a href="#quiz">Тест</a></div>
+<div class="drop" id="drop"><a href="#home">Басты бет</a><a href="#intro">Кіріспе</a><a href="#bipolar">Екіполярлы жүйе</a><a href="#map">3D карта</a><a href="#conflicts">Аймақтық қақтығыстар</a><a href="#treaties">Келісімдер</a><a href="#conclusion">Қорытынды</a><a href="#terms">Сөздік</a><a href="#quiz">Тест</a></div>
 </header></div>
 <section class="hero" id="home">
 <div class="ttl">
@@ -100,7 +100,7 @@ background:linear-gradient(90deg,#d9c39a 0%,#f7ecd6 6%,#fbf4e4 46%,#d9c7a2 50%,#
 </section>
 
 <style>
-.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;padding:0 max(4vw,16px) clamp(32px,4vw,56px);max-width:1352px;margin:0 auto}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0 max(4vw,16px) clamp(32px,4vw,56px);max-width:1352px;margin:0 auto}
 .tile{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 10px 26px rgba(80,60,20,.08);transition:transform .2s}
 .tile:hover{transform:translateY(-4px)}
 .pic{aspect-ratio:16/10;display:grid;place-items:center;background-size:cover;background-position:center}
@@ -172,36 +172,6 @@ background:linear-gradient(90deg,#d9c39a 0%,#f7ecd6 6%,#fbf4e4 46%,#d9c7a2 50%,#
 </div></div></section>
 
 <style>
-.charts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:22px}
-.box{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px}
-.box h3{font-size:20px;margin-bottom:4px}.box .s{color:var(--mut);font-size:14px;margin:0 0 10px}
-.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.bars{display:grid;gap:10px;margin-top:6px}
-.bar{display:grid;grid-template-columns:48px minmax(0,1fr) 78px;gap:10px;align-items:center;font-size:14px}
-.bar .tr{height:24px;background:#efe4cb;border-radius:6px;overflow:hidden}.bar .fl{height:100%;border-radius:6px;background:linear-gradient(90deg,#14254a,#2f6fe0)}
-.bar .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.note{font-size:13px;color:var(--mut);margin:10px 0 0}
-.pro{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.pro div{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:16px;padding:16px;font-size:15px}
-.pro b{display:block;color:var(--navy);font-family:"PT Serif";font-size:18px;margin-bottom:4px}
-@media(max-width:940px){.charts{grid-template-columns:1fr}.pro{grid-template-columns:1fr 1fr}}@media(max-width:560px){.pro{grid-template-columns:1fr}}
-</style>
-<section class="band" id="security"><div class="wrap">
-<span class="chip">Қауіпсіздік</span>
-<h2 style="margin-top:14px">Ядролық қауіп азайды, бірақ соғыстар қайта көбейді</h2>
-<p class="lede">Екі көрсеткіш екі түрлі оқиғаны айтады: алпауыттар арасындағы апаттық соғыс қаупі күрт төмендеді, ал қарулы қақтығыстар 2010-шы жылдардан бастап өсіп, 2025 жылы рекордқа жетті.</p>
-<div class="charts">
-<div class="box"><h3>Мемлекет қатысқан қарулы қақтығыстар</h3><p class="s">UCDP, жыл сайынғы саны</p><div class="fig"><svg id="ch1" role="img" aria-label="Қарулы қақтығыстар саны 1989–2025"></svg></div><p class="note">2023–2025 жылдар — UCDP есептері; бұрынғы жылдар шамамен.</p></div>
-<div class="box"><h3>Әлемдегі ядролық оқтұмсықтар</h3><p class="s">FAS және SIPRI бағалауы</p><div class="bars" id="bars"></div><p class="note">1986 жылғы шыңнан бері шамамен 83%-ға азайды. 2026 — SIPRI Yearbook 2026.</p></div>
-</div>
-<div class="pro">
-<div><b>Ядролық қысқарту</b>СНВ келісімдері бойынша АҚШ пен Ресей арсеналын бірнеше есе азайтты.</div>
-<div><b>Ұлы державалар бейбітшілігі</b>1990–2010 жылдары алпауыттар арасында тікелей соғыс болмады.</div>
-<div><b>Еуропаның бірігуі</b>Шығыс Еуропа демократияға бейбіт жолмен көшті, Германия бірікті.</div>
-<div><b>Ядролық мұрадан бас тарту</b>Қазақстан, Украина, Беларусь кеңестік ядролық қарудан арылды.</div>
-</div></div></section>
-
-<style>
 .tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
 .tl article{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .tl .hd{padding:16px 18px;color:#fff}.tl .yr{font-family:"PT Serif";font-size:24px;font-weight:700}.tl .lb{font-size:14px;opacity:.9}
@@ -242,44 +212,7 @@ background:linear-gradient(90deg,#d9c39a 0%,#f7ecd6 6%,#fbf4e4 46%,#d9c7a2 50%,#
 </style>
 <style>
 .ph3{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(20,37,74,.2);position:relative;background:#14254a}.ph3 img{display:block;width:100%;height:100%;object-fit:cover}.ph3 figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 18px 14px;color:#fff;font-size:14.5px;background:linear-gradient(transparent,rgba(10,18,40,.85))}.ph3 figcaption b{font-family:"PT Serif";font-size:18px;display:block}
-.kzs{background:linear-gradient(160deg,#e9f6fa,#f6efe2 60%)}
-.kzs h2{color:#0b5a78}
-.kzgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);margin-top:22px;align-items:start}
-.kzg{position:relative;aspect-ratio:1/1;max-width:440px;margin:0 auto 10px;touch-action:none;cursor:grab}.kzg canvas{position:absolute;inset:0;width:100%;height:100%}.kzlab{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:13px;color:#0b6f94}
-.kzhero{background:linear-gradient(140deg,#00a3c4,#0b6f94);color:#fff;border-radius:24px;padding:26px;position:relative;overflow:hidden}
-.kzhero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#ffe08a 0 30%,transparent 31%);opacity:.9}
-.kzhero strong{font-family:"PT Serif";font-size:clamp(48px,6vw,72px);line-height:1;color:#ffe08a;display:block;position:relative;z-index:1}
-.kzhero p{position:relative;z-index:1;margin:8px 0 0}
-.kzn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-.kzn div{background:#fff;border:1px solid #cfe6ee;border-radius:16px;padding:14px}.kzn b{font-family:"PT Serif";font-size:26px;color:#0b6f94;display:block;line-height:1.1}.kzn span{font-size:14px;color:var(--mut)}
-.steps{list-style:none;margin:0;padding:0;position:relative}
-.steps::before{content:"";position:absolute;left:62px;top:8px;bottom:8px;width:2px;background:#9fd3e3}
-.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:22px;padding:8px 0;position:relative}
-.steps li::before{content:"";position:absolute;left:56px;top:15px;width:14px;height:14px;border-radius:50%;background:#00a3c4;border:3px solid #fff;box-shadow:0 0 0 2px #00a3c4}
-.steps .y{font-family:"PT Serif";font-weight:700;color:#0b6f94;font-size:17px;white-space:nowrap}
-.steps b{color:var(--navy)}.steps p{margin:2px 0 0;font-size:15px;color:var(--mut)}
-@media(max-width:860px){.kzgrid{grid-template-columns:1fr}}
 </style>
-<section class="band kzs" id="kz"><div class="wrap">
-<span class="chip">Қазақстан</span>
-<h2 style="margin-top:14px">Қазақстан және жаһандық қауіпсіздік</h2>
-<p class="lede">Тәуелсіз Қазақстан Қырғи қабақтан кейінгі әлемде ядролық қарудан ерікті түрде бас тартқан алғашқы елдердің бірі болды. Бұл таңдау еліміздің бейбітшілік пен диалогқа негізделген сыртқы саясатының іргетасына айналды.</p>
-<div class="kzgrid">
-<div><div class="kzg"><canvas id="kzcv" aria-label="Қазақстан белгіленген 3D глобус"></canvas><span class="kzlab">Тартып айналдырыңыз</span></div><div class="kzhero"><strong>1 400+</strong><p><b>ядролық оқтұмсық</b> — КСРО ыдырағанда Қазақстан әлемдегі ең ірі ядролық арсеналдардың біріне ие болды. Бәрінен ерікті түрде бас тартты.</p></div>
-<div class="kzn"><div><b>456</b><span>ядролық сынақ Семей полигонында (1949–1989)</span></div><div><b>≈1,5 млн</b><span>адам радиацияның зардабын шекті</span></div><div><b>29 тамыз</b><span>БҰҰ жариялаған Ядролық сынақтарға қарсы халықаралық күн</span></div><div><b>5</b><span>Орталық Азия елі ядролық қарусыз аймақ құрды</span></div></div></div>
-<div><figure class="ph3" style="aspect-ratio:3/2;margin-bottom:18px"><img src="img/monument.webp" loading="lazy" alt="Ананың баласын ядролық жарылыстан қорғап отырған ескерткіші, Семей даласы"><figcaption><b>«Өлімнен күшті» ескерткіші</b>Семей полигонының құрбандарына арналған (көркем бейне)</figcaption></figure>
-<ol class="steps">
-<li><span class="y">1991</span><div><b>Семей полигоны жабылды</b><p>29 тамызда Жарлық шықты. Мұның алдында «Невада–Семей» қозғалысы бүкіл халықты сынақтарға қарсы біріктірген еді.</p></div></li>
-<li><span class="y">1992</span><div><b>АӨСШК бастамасы</b><p>БҰҰ Бас Ассамблеясында Азиядағы өзара іс-қимыл және сенім шаралары кеңесін құру ұсынылды.</p></div></li>
-<li><span class="y">1993</span><div><b>Ядролық қаруды таратпау шартына қосылды</b><p>Қазақстан ядролық емес мемлекет ретінде ДНЯО-ға кірді.</p></div></li>
-<li><span class="y">1994</span><div><b>Будапешт меморандумы</b><p>АҚШ, Ресей, Ұлыбритания Қазақстанға қауіпсіздік кепілдіктерін берді.</p></div></li>
-<li><span class="y">1995</span><div><b>Соңғы оқтұмсық шығарылды</b><p>Сәуірде Қазақстан аумағында бірде-бір ядролық оқтұмсық қалмады.</p></div></li>
-<li><span class="y">2006</span><div><b>Семей шарты</b><p>Орталық Азияда ядролық қарудан азат аймақ құру туралы шартқа бес ел қол қойды.</p></div></li>
-<li><span class="y">2010</span><div><b>ЕҚЫҰ Астана саммиті</b><p>11 жылдан кейінгі алғашқы саммит Еуропа мен Азия қауіпсіздігін талқылады.</p></div></li>
-<li><span class="y">2017</span><div><b>МАГАТЭ уран банкі, Өскемен</b><p>Бейбіт атом энергетикасына арналған аз байытылған уранның халықаралық қоры ашылды. Сол жылы Астанада Сирия бойынша келіссөздер басталды.</p></div></li>
-</ol></div></div>
-<figure class="ph3" style="margin-top:26px;aspect-ratio:3/2;max-height:620px"><img src="img/semey.webp" loading="lazy" alt="Сол жақта ядролық сынақ, оң жақта бүгінгі жасыл дала мен жылқылар"><figcaption><b>Семей даласы: кеше және бүгін</b>1949–1989 жылдардағы сынақтар және полигон жабылғаннан кейін қайта жанданған дала (көркем бейне)</figcaption></figure>
-</div></section>
 
 <style>
 .tw{margin-top:22px;overflow-x:auto;border-radius:20px;border:1px solid var(--line);background:var(--paper)}
@@ -395,10 +328,9 @@ background:linear-gradient(90deg,#d9c39a 0%,#f7ecd6 6%,#fbf4e4 46%,#d9c7a2 50%,#
 const TILES=[['intro','Кіріспе','Тақырыптың өзектілігі мен негізгі сұрақтары','linear-gradient(135deg,#f3e3bd,#e2c27a)','<path d="M50 18C40 12 20 12 10 15v42c10-3 30-3 40 3 10-6 30-6 40-3V15c-10-3-30-3-40 3z" fill="#fffaf0" stroke="#b8862e" stroke-width="2.5"/><path d="M50 18v42" stroke="#b8862e" stroke-width="2.5"/>'],
 ['bipolar','Екіполярлы жүйе','АҚШ пен КСРО арасындағы жаһандық қарсыласу','linear-gradient(100deg,#c8323a 0 50%,#2a4f9c 50%)','<circle cx="50" cy="38" r="22" fill="#e2bd62"/><path d="M28 38h44M50 16v44" stroke="#14254a" stroke-width="2.5"/>'],
 ['map','3D карта','Кезеңдер бойынша интерактивті глобус','radial-gradient(circle,#2a4f9c,#0c1833)','<circle cx="50" cy="38" r="26" fill="#14254a" stroke="#e2bd62" stroke-width="2.5"/><path d="M30 30c8 2 12-4 18 0s4 10 12 8M40 52c4-6 12-4 16-8" stroke="#e2bd62" stroke-width="5" fill="none" stroke-linecap="round"/>'],
-['security','Қауіпсіздік','Қырғи қабақ соғысынан кейінгі әлемдік қауіпсіздік','linear-gradient(135deg,#f6ead0,#e8d3a0)','<path d="M50 10 74 18v18c0 16-10 26-24 32-14-6-24-16-24-32V18z" fill="#14254a" stroke="#e2bd62" stroke-width="3"/><path d="M40 38l8 8 14-16" stroke="#e2bd62" stroke-width="4" fill="none"/>'],
 ['conflicts','Аймақтық қақтығыстар','Жаңа қақтығыстардың пайда болуы және себептері','linear-gradient(160deg,#5a4a44,#c8323a)','<path d="M50 12l6 18 18 2-14 12 5 18-15-10-15 10 5-18-14-12 18-2z" fill="#ffc65c" stroke="#fff3d6" stroke-width="2"/>'],
 ['conclusion','Қорытынды','Әлемдегі қауіпсіздік артты ма: негізгі тұжырымдар','linear-gradient(135deg,#f3e3bd,#dfe7f5)','<path d="M50 12v50M30 62h40M22 24h56" stroke="#b8862e" stroke-width="3"/><path d="M22 24l-10 20h20zM78 24l-10 20h20z" fill="#e2bd62" stroke="#b8862e" stroke-width="2"/>']];
-const IMG={intro:'img/berlin.webp',bipolar:'img/bipolar-card.webp',security:'img/security-card.webp',conflicts:'img/conflicts-card.webp',conclusion:'img/conclusion-card.webp'};
+const IMG={intro:'img/berlin.webp',bipolar:'img/bipolar-card.webp',conflicts:'img/conflicts-card.webp',conclusion:'img/conclusion-card.webp'};
 document.getElementById('tiles').innerHTML=TILES.filter(t=>t[0]!=='map').map(t=>`<a class="tile" href="#${t[0]}"><div class="pic" style="background-image:url(${IMG[t[0]]}),${t[3]}"></div><div class="tx"><b>${t[1]}</b><span>${t[2]}</span><i>→</i></div></a>`).join('');
 
 /* ---------- menu ---------- */
@@ -525,23 +457,6 @@ function setEra(i){G.S.era=i;G.S.sel=-1;const E=ERAS[i];[...tabs.children].forEa
 evs.onclick=e=>{const b=e.target.closest('button');if(!b)return;G.S.sel=+b.dataset.j;G.S.auto=false;[...evs.children].forEach((x,j)=>x.setAttribute('aria-current',j===G.S.sel));const v=ERAS[G.S.era].ev[G.S.sel],f=G.featAt(v[2],v[3]);G.S.focus=f;G.fly(v[2],v[3],f?Math.max(1.6,G.zFor(f)):2.2)};
 setEra(0);
 
-/* charts */
-const CF=[[1989,47],[1990,49],[1991,52],[1992,51],[1994,47],[1996,40],[1998,38],[2000,37],[2002,32],[2004,32],[2006,33],[2008,37],[2010,31],[2012,32],[2014,41],[2016,53],[2018,52],[2020,56],[2022,56],[2023,59],[2024,61],[2025,65]];
-const s1=document.getElementById('ch1');
-const d1=()=>{const W=s1.clientWidth,H=s1.clientHeight,m={l:34,r:14,t:18,b:28},x=d3.scaleLinear([1989,2025],[m.l,W-m.r]),y=d3.scaleLinear([20,70],[H-m.b,m.t]);
- const ln=d3.line().x(d=>x(d[0])).y(d=>y(d[1])).curve(d3.curveMonotoneX),ar=d3.area().x(d=>x(d[0])).y0(H-m.b).y1(d=>y(d[1])).curve(d3.curveMonotoneX);
- const xt=W<520?[1991,2008,2025]:[1991,2000,2008,2014,2022,2025];
- s1.innerHTML=`<defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c8323a" stop-opacity=".35"/><stop offset="1" stop-color="#c8323a" stop-opacity="0"/></linearGradient></defs>`+
- `<rect x="${x(1989)}" y="${m.t}" width="${x(1992)-x(1989)}" height="${H-m.t-m.b}" fill="rgba(47,158,110,.1)"/><rect x="${x(2014)}" y="${m.t}" width="${x(2025)-x(2014)}" height="${H-m.t-m.b}" fill="rgba(200,50,58,.08)"/>`+
- [30,40,50,60,70].map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#e6d9bd"/><text x="${m.l-8}" y="${y(v)+4}" fill="#5d6378" font-size="12" text-anchor="end">${v}</text>`).join('')+
- xt.map(v=>`<text x="${x(v)}" y="${H-8}" fill="#5d6378" font-size="12" text-anchor="middle">${v}</text>`).join('')+
- `<path d="${ar(CF)}" fill="url(#ga)"/><path d="${ln(CF)}" fill="none" stroke="#c8323a" stroke-width="2.6"/>`+
- `<circle cx="${x(2025)}" cy="${y(65)}" r="5" fill="#14254a"/><text x="${x(2025)-8}" y="${y(65)-10}" fill="#14254a" font-size="13" font-weight="700" text-anchor="end">2025: 65 — рекорд</text>`+
- `<circle cx="${x(2010)}" cy="${y(31)}" r="4" fill="#2f9e6e"/><text x="${x(2010)}" y="${y(31)+20}" fill="#2f9e6e" font-size="12" text-anchor="middle">ең төменгі деңгей</text>`+
- (W>=520?`<text x="${x(1990.5)}" y="${m.t+14}" fill="#2f9e6e" font-size="12" text-anchor="middle">КСРО ыдырауы</text><text x="${x(2019.5)}" y="${m.t+14}" fill="#c8323a" font-size="12" text-anchor="middle">Қырымнан кейін</text>`:'')};
-const ro1=new ResizeObserver(d1);ro1.observe(s1);
-const WH=[[1986,70300],[1991,55000],[2000,31500],[2010,22600],[2017,14900],[2026,12187]];
-document.getElementById('bars').innerHTML=WH.map(d=>`<div class="bar"><span>${d[0]}</span><div class="tr"><div class="fl" style="width:${d[1]/703}%;${d[0]===2026?'background:linear-gradient(90deg,#b8862e,#e2bd62)':''}"></div></div><span class="v">${d[0]===2026?'':'≈'}${d[1].toLocaleString('ru-RU')}</span></div>`).join('');
 
 /* treaties */
 const TR=[['Ядролық қаруды таратпау шарты (ДНЯО)','1968','Ядролық қарудың жаңа елдерге таралуын тоқтату; 1995 жылы мерзімсіз ұзартылды','g','Әрекет етеді'],
@@ -585,11 +500,8 @@ function qr(){if(qi>=QZ.length){const p=Math.round(sc/QZ.length*100);qz.innerHTM
  document.getElementById('qnext').onclick=()=>{qi++;ans=-1;qr()}}
 qr();
 
-/* kz globe */
-const KC={kazakhstan:'#00a3c4',uzbekistan:'#8fd9e8',kyrgyzstan:'#8fd9e8',tajikistan:'#8fd9e8',turkmenistan:'#8fd9e8'};
-Globe(document.getElementById('kzcv'),{colors:KC,rot:[-68,-40,0],k:.44,wobble:28,pins:[['Семей полигоны',78.4,50.1,'#c8323a','✸']]});
 /* 3D tilt */
-if(!RM&&matchMedia('(hover:hover)').matches){document.querySelectorAll('.tile,.pg,.tl article,.box,.kzn div,.kzhero').forEach(el=>{el.classList.add('tilt');
+if(!RM&&matchMedia('(hover:hover)').matches){document.querySelectorAll('.tile,.pg,.tl article,.box').forEach(el=>{el.classList.add('tilt');
  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateZ(6px)`});
  el.addEventListener('pointerleave',()=>{el.style.transform=''})})}
 
